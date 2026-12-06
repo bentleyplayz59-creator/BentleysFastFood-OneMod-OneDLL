@@ -1,0 +1,43 @@
+{
+  "Changes": [
+    {
+      "LogName": "Load existing Bentley's Fast Food exterior for farm placement",
+      "Action": "Load",
+      "Target": "Mods/{{ModId}}/FastFoodBuilding",
+      "FromFile": "assets/buildings/fast_food_restaurant.png"
+    },
+    {
+      "LogName": "Load restaurant interior for the farm building; Shed location type handles building entrance",
+      "Action": "Load",
+      "Target": "Maps/{{ModId}}_FastFoodBuildingInterior",
+      "FromFile": "assets/maps/FastFoodBuildingInterior.tmx"
+    },
+    {
+      "LogName": "Register Bentley's Fast Food as a farm-placeable building",
+      "Action": "EditData",
+      "Target": "Data/Buildings",
+      "Entries": {
+        "BentleyPlayz.FastFoodUsefulStuff_RestaurantBuilding": {
+          "Name": "Bentley's Fast Food",
+          "Description": "The familiar restaurant, built on your farm.",
+          "Texture": "Mods/{{ModId}}/FastFoodBuilding",
+          "Builder": "Robin",
+          "BuildCost": 0,
+          "BuildMaterials": [],
+          "BuildDays": 1,
+          "Size": {
+            "X": 8,
+            "Y": 7
+          },
+          "HumanDoor": {
+            "X": 3,
+            "Y": 5
+          },
+          "IndoorMap": "{{ModId}}_FastFoodBuildingInterior",
+          "IndoorMapType": "StardewValley.Shed",
+          "BuildCondition": "BENTLEYPLAYZ_FASTFOOD_FARM_MODE, BUILDINGS_CONSTRUCTED All BentleyPlayz.FastFoodUsefulStuff_RestaurantBuilding 0 0 true"
+        }
+      }
+    }
+  ]
+}

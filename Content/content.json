@@ -277,6 +277,11 @@
       "FromFile": "data/busstop_restaurant.json"
     },
     {
+      "LogName": "Include farm-placement restaurant building",
+      "Action": "Include",
+      "FromFile": "data/farm_building.json"
+    },
+    {
       "LogName": "Include Bentley's Fast Food shop and counter (Part 2 Final)",
       "Action": "Include",
       "FromFile": "data/shop.json"

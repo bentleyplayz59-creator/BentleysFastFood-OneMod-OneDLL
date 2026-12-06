@@ -111,7 +111,11 @@
         "spring": "0610 {{ModId}}_BentleysRestaurant 16 4 2/1800 Saloon 24 17 2 {{ModId}}_Bentley_Smoke/2100 {{ModId}}_BentleysBedroom 10 5 2",
         "default": "0610 {{ModId}}_BentleysRestaurant 16 4 2/1800 Saloon 24 17 2 {{ModId}}_Bentley_Smoke/2100 {{ModId}}_BentleysBedroom 10 5 2",
         "rain": "0610 {{ModId}}_BentleysRestaurant 16 4 2/1800 Saloon 24 17 2 {{ModId}}_Bentley_Smoke/2100 {{ModId}}_BentleysBedroom 10 5 2"
-      }
+      },
+      "When": {
+        "BentleyPlayz.FastFoodUsefulStuff.Smapi/FarmPlacementMode": "false"
+      },
+      "Update": "OnLocationChange, OnTimeChange"
     },
     {
       "LogName": "Bentley smoking animation (frames 16-23 of the normal and winter sheets)",

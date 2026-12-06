@@ -1,8 +1,8 @@
 {
   "Name": "Bentley's Fast Food",
   "Author": "Bentley Playz",
-  "Version": "3.16.5",
-  "Description": "Adds Cheeseburger, French Fries, Coke, Windex, the Farmhand Snack Pack and Chicken Nuggets, breakfast and seasonal menus, Bentley's Fast Food restaurant on the Bus Stop (walk-in interior, ordering counter menu, dessert corner, arcade), the Restaurant Kiosk and Bentley the restaurant-owner NPC. One mod: this Content part and the Code part (a single DLL) live in the same folder.",
+  "Version": "3.17.0",
+  "Description": "Bentley's Fast Food Content Patcher pack with the Bus Stop restaurant, farm-placeable restaurant building, custom interior, items, shops, kiosk and NPC content.",
   "UniqueID": "BentleyPlayz.FastFoodUsefulStuff",
   "ContentPackFor": {
     "UniqueID": "Pathoschild.ContentPatcher",

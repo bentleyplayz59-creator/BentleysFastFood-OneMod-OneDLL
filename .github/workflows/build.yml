@@ -85,6 +85,16 @@ jobs:
           done
           echo "All JSON files are valid."
 
+      - name: Verify farm-placement source and conflict fallback
+        shell: bash
+        run: |
+          test -f Content/data/farm_building.json
+          test -f Content/assets/maps/FastFoodBuildingInterior.tmx
+          test -f Content/assets/buildings/fast_food_restaurant.png
+          jq -e '.Changes[] | select(.Target == "Data/Buildings") | .Entries["BentleyPlayz.FastFoodUsefulStuff_RestaurantBuilding"]' Content/data/farm_building.json > /dev/null
+          grep -q 'FarmPlacementMode' Content/data/busstop_restaurant.json
+          grep -q 'RestaurantPlacementMenu' src/Restaurant/RestaurantManagement.cs
+
       # 9. Prepare the mod folder
       #    Code/    = the SMAPI part: manifest.json, config.json, announcement.json and the ONE DLL
       #    Content/ = the Content Patcher part: manifest.json, content.json, data, assets

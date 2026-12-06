@@ -19,7 +19,7 @@ namespace BentleyPlayz.FastFoodUsefulStuff.Smapi;
 ///   BusStopGuard/  BusStopGuardService (the old BusStopGuard DLL)
 ///   Announcement/  update announcement
 /// </summary>
-internal sealed class ModEntry : Mod
+internal sealed partial class ModEntry : Mod
 {
     private sealed class AnnouncementState
     {
@@ -61,7 +61,7 @@ internal sealed class ModEntry : Mod
         this.windexDrink = new WindexDrinkController(this.context);
         this.counter = new CounterMenuService(this.context);
         this.kiosk = new KioskService(this.context);
-        this.busStopGuard = new BusStopGuardService(this.context);
+        this.busStopGuard = new BusStopGuardService(this.context, () => this.FarmPlacementMode, () => this.SetFarmPlacementMode(true, true));
 
         this.counter.Register();
         this.busStopGuard.Start();
@@ -72,6 +72,7 @@ internal sealed class ModEntry : Mod
         helper.Events.GameLoop.ReturnedToTitle += this.OnReturnedToTitle;
         helper.Events.GameLoop.DayStarted += this.OnDayStarted;
         helper.Events.GameLoop.UpdateTicked += this.OnUpdateTicked;
+        helper.Events.GameLoop.TimeChanged += this.OnRestaurantTimeChanged;
         helper.Events.Input.ButtonPressed += this.OnButtonPressed;
         helper.Events.Player.Warped += this.OnWarped;
         helper.Events.Content.AssetReady += this.OnAssetReady;
@@ -123,6 +124,7 @@ internal sealed class ModEntry : Mod
     private void OnGameLaunched(object? sender, GameLaunchedEventArgs e)
     {
         DevLog.Say("GameLaunched event fired");
+        this.RegisterRestaurantToken();
 
         bool packLoaded = this.Helper.ModRegistry.IsLoaded(ModContext.ContentPackId);
         DevLog.Say("Content Patcher pack BentleyPlayz.FastFoodUsefulStuff loaded = ", packLoaded);
@@ -139,6 +141,7 @@ internal sealed class ModEntry : Mod
         this.announcementPending = !this.HasSeenAnnouncement();
         this.Monitor.Log(this.announcementPending ? "Update announcement will be shown once the world is ready." : "Update announcement already seen for this save.", LogLevel.Info);
 
+        this.OnRestaurantSaveLoaded();
         this.busStopGuard.OnSaveLoaded();
     }
 
@@ -146,12 +149,14 @@ internal sealed class ModEntry : Mod
     {
         DevLog.Say("ReturnedToTitle event fired");
         this.announcementPending = false;
+        this.OnRestaurantReturnedToTitle();
         this.busStopGuard.OnReturnedToTitle();
     }
 
     private void OnDayStarted(object? sender, DayStartedEventArgs e)
     {
         this.busStopGuard.OnDayStarted();
+        this.OnRestaurantDayStarted();
     }
 
     private void OnUpdateTicked(object? sender, UpdateTickedEventArgs e)
@@ -160,6 +165,7 @@ internal sealed class ModEntry : Mod
         this.kiosk.OnUpdateTicked();
         DevLog.SafeTick();
         this.busStopGuard.OnUpdateTicked(e);
+        this.UpdateRestaurantManagement(e);
 
         if (this.announcementPending && e.IsMultipleOf(30))
             this.TryShowAnnouncement();
@@ -178,6 +184,7 @@ internal sealed class ModEntry : Mod
     private void OnWarped(object? sender, WarpedEventArgs e)
     {
         this.busStopGuard.OnWarped(e);
+        this.OnRestaurantWarped(e);
     }
 
     private void OnAssetReady(object? sender, AssetReadyEventArgs e)

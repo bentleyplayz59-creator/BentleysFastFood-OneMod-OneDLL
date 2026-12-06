@@ -28,6 +28,8 @@ internal sealed class BusStopGuardService
     };
 
     private readonly ModContext context;
+    private readonly Func<bool> isFarmPlacementMode;
+    private readonly Action enableFarmPlacementMode;
 
     private int pendingVerifyTicks = -1;
     private bool clearedThisVisit;
@@ -44,9 +46,11 @@ internal sealed class BusStopGuardService
         && Context.IsWorldReady
         && this.context.Helper.ModRegistry.IsLoaded(ModContext.ContentPackId);
 
-    public BusStopGuardService(ModContext context)
+    public BusStopGuardService(ModContext context, Func<bool> isFarmPlacementMode, Action enableFarmPlacementMode)
     {
         this.context = context;
+        this.isFarmPlacementMode = isFarmPlacementMode;
+        this.enableFarmPlacementMode = enableFarmPlacementMode;
     }
 
     public void Start()
@@ -159,28 +163,12 @@ internal sealed class BusStopGuardService
             return;
         }
 
-        int totalDays = Game1.Date.TotalDays;
-        if (this.attemptDay != totalDays)
-        {
-            this.attemptDay = totalDays;
-            this.attemptsToday = 0;
-        }
-
-        if (this.attemptsToday >= this.Config.MaxRecoveryAttemptsPerDay)
-        {
-            if (!this.warnedCap)
-            {
-                this.context.Monitor.Log($"Relocation still missing after {this.attemptsToday} reload attempts today; giving up until tomorrow.", LogLevel.Warn);
-                this.warnedCap = true;
-            }
-            return;
-        }
-
-        this.attemptsToday++;
-        this.context.Monitor.Log($"Bus Stop relocation missing ({reason}). Reloading {BusStopAsset} so Content Patcher re-applies it (attempt {this.attemptsToday}).", LogLevel.Warn);
-        this.context.Helper.GameContent.InvalidateCache(BusStopAsset);
-        this.forceClear = true;
-        this.pendingVerifyTicks = 45;
+        // A missing marker after the delayed map check means the Bus Stop patch
+        // was replaced or blocked. Switch to farm placement instead of retrying.
+        this.pendingVerifyTicks = -1;
+        this.forceClear = false;
+        this.context.Monitor.Log($"The restaurant's Bus Stop markers are missing or replaced ({reason}). Enabling Farm Placement Mode.", LogLevel.Warn);
+        this.enableFarmPlacementMode();
     }
 
     private void TryClear()
