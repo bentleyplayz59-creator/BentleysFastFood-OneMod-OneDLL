@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using StardewValley;
+using StardewModdingAPI;
 using xTile.ObjectModel;
 using xTile.Tiles;
 

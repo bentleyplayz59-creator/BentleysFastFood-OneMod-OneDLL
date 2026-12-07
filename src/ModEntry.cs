@@ -62,7 +62,7 @@ internal sealed partial class ModEntry : Mod
         this.windexDrink = new WindexDrinkController(this.context);
         this.counter = new CounterMenuService(this.context);
         this.kiosk = new KioskService(this.context);
-        this.safeNpcPathfinding = new SafeNpcPathfinding(this.Monitor);
+        this.safeNpcPathfinding = new SafeNpcPathfinding();
         this.busStopGuard = new BusStopGuardService(this.context, () => this.FarmPlacementMode, () => this.SetFarmPlacementMode(true, true));
 
         this.counter.Register();
