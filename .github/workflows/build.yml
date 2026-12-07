@@ -151,12 +151,26 @@ jobs:
 
           echo "Package contents are correct."
 
-      # 11. Upload the mod folder directly.
-      #    GitHub Actions creates the downloadable artifact ZIP automatically;
-      #    uploading a prebuilt ZIP here would produce a ZIP inside another ZIP.
+      # 11. Stage the installable mod inside a wrapper folder.
+      #    upload-artifact zips the wrapper directory, preserving exactly one
+      #    top-level BentleysFastFood/ folder in the downloaded artifact.
+      - name: Stage artifact with required mod root
+        shell: bash
+        run: |
+          rm -rf _artifact
+          mkdir -p _artifact
+          cp -a release/BentleysFastFood _artifact/BentleysFastFood
+          test -f _artifact/BentleysFastFood/Code/manifest.json
+          test -f _artifact/BentleysFastFood/Content/manifest.json
+          test "$(find _artifact -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 1
+          test "$(find _artifact -mindepth 1 -maxdepth 1 ! -type d | wc -l)" -eq 0
+          echo "Staged root:"
+          find _artifact -mindepth 1 -maxdepth 1 -printf '%f\\n'
+
+      # 12. Upload the wrapper folder, not a ZIP file or the bare mod folder.
       - name: Upload build artifact
         uses: actions/upload-artifact@v6
         with:
           name: BentleysFastFood
-          path: release/BentleysFastFood/
+          path: _artifact/
           if-no-files-found: error
