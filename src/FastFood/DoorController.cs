@@ -45,6 +45,8 @@ internal sealed class DoorController
         string restaurant = ModContext.RestaurantLocation;
         string bedroom = ModContext.BedroomLocation;
 
+        this.doorTiles.Add(new DoorTile(MainEntrance, new Point(33, 15), restaurant, new Point(15, 12), IsBusStopMap));
+        this.doorTiles.Add(new DoorTile(MainEntrance, new Point(34, 15), restaurant, new Point(15, 12), IsBusStopMap));
         this.doorTiles.Add(new DoorTile(MainEntrance, new Point(68, 25), restaurant, new Point(15, 12), IsForestMap));
         this.doorTiles.Add(new DoorTile(MainEntrance, new Point(69, 25), restaurant, new Point(15, 12), IsForestMap));
         this.doorTiles.Add(new DoorTile(BedroomEntrance, new Point(22, 3), bedroom, new Point(6, 9), loc => loc.Name == restaurant));
@@ -62,7 +64,15 @@ internal sealed class DoorController
             return;
 
         Point cursorTile = e.Cursor.GrabTile.ToPoint();
-        DoorTile? door = this.FindDoorTile(location, cursorTile);
+        Point facingTile = player.TilePoint;
+        switch (player.FacingDirection)
+        {
+            case 0: facingTile.Y--; break;
+            case 1: facingTile.X++; break;
+            case 2: facingTile.Y++; break;
+            case 3: facingTile.X--; break;
+        }
+        DoorTile? door = this.FindDoorTile(location, cursorTile) ?? this.FindDoorTile(location, e.Cursor.Tile.ToPoint()) ?? this.FindDoorTile(location, facingTile);
         if (door == null)
             return;
 
@@ -135,6 +145,8 @@ internal sealed class DoorController
         }
         return null;
     }
+
+    private static bool IsBusStopMap(GameLocation location) => location.NameOrUniqueName == "BusStop";
 
     private static bool IsForestMap(GameLocation location)
     {

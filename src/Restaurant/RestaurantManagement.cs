@@ -162,22 +162,19 @@ internal sealed partial class ModEntry
     internal void ReconcileBentleyAfterBuild()=>this.ReconcileBentley();
     private void ReconcileBentley()
     {
-        if(!Context.IsWorldReady||!this.FarmPlacementMode)return;
-        this.cachedBentley??=Utility.fuzzyCharacterSearch("Bentley"); NPC? npc=this.cachedBentley;if(npc is null)return;
-        GameLocation? target=null;int x=24,y=17;
-        Building? b=Game1.getFarm().buildings.FirstOrDefault(p=>p.buildingType.Value==RestaurantBuildingId);
-        if(b is not null&&b.daysOfConstructionLeft.Value<=0){target=b.GetIndoors();x=16;y=4;}
-        target??=Game1.getLocationFromName("Saloon");if(target is null)return;
-        npc.DefaultMap=target.NameOrUniqueName;npc.DefaultPosition=new Vector2(x*64,y*64);
-        if(!target.characters.Contains(npc)){Game1.warpCharacter(npc,target.NameOrUniqueName,new Vector2(x,y));npc.faceDirection(2);}
-        else if((int)(npc.Position.X/64f)!=x||(int)(npc.Position.Y/64f)!=y){npc.Position=new Vector2(x*64,y*64);npc.faceDirection(2);}
+        // Farm Placement Mode must never teleport Bentley or replace his normal schedule.
+        // The existing schedule remains authoritative for the restaurant, Saloon, festivals, and events.
+        if (!Context.IsWorldReady) return;
+        this.cachedBentley ??= Utility.fuzzyCharacterSearch("Bentley");
+        if (this.cachedBentley is not null)
+            this.cachedBentley.willDestroyObjectsUnderfoot = false;
     }
     private void RestoreBentleyToRestaurant()
     {
         if(!Context.IsWorldReady)return;this.cachedBentley??=Utility.fuzzyCharacterSearch("Bentley");
         NPC? npc=this.cachedBentley;GameLocation? loc=Game1.getLocationFromName(ModContext.RestaurantLocation);if(npc is null||loc is null)return;
         npc.DefaultMap=loc.NameOrUniqueName;npc.DefaultPosition=new Vector2(16*64,4*64);
-        if(!loc.characters.Contains(npc))Game1.warpCharacter(npc,loc.NameOrUniqueName,new Vector2(16,4));
+        // Do not warp Bentley here; the game schedule and event system decide his location.
     }
 }
 

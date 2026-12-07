@@ -4,6 +4,8 @@ using BentleyPlayz.FastFoodUsefulStuff.Smapi.Shared;
 using StardewModdingAPI;
 using StardewValley;
 using StardewValley.Menus;
+using StardewModdingAPI.Events;
+using Microsoft.Xna.Framework;
 
 namespace BentleyPlayz.FastFoodUsefulStuff.Smapi.FastFood;
 
@@ -20,6 +22,7 @@ internal sealed class CounterMenuService
     private const string AnswerCancel = "Esc";
 
     private readonly ModContext context;
+    private int lastOpenTick = -1000;
 
     public CounterMenuService(ModContext context)
     {
@@ -31,13 +34,49 @@ internal sealed class CounterMenuService
         GameLocation.RegisterTileAction(ModContext.CounterMenuAction, this.HandleCounterAction);
     }
 
-    private bool HandleCounterAction(GameLocation location, string[] args, Farmer who, Microsoft.Xna.Framework.Point tile)
+    public void OnButtonPressed(ButtonPressedEventArgs e)
+    {
+        if (!Context.IsWorldReady || !Context.IsPlayerFree || (!e.Button.IsActionButton() && e.Button != SButton.MouseLeft))
+            return;
+        GameLocation? location = Game1.currentLocation;
+        if (location == null || !IsRestaurantInterior(location))
+            return;
+        Point facing = Game1.player.TilePoint;
+        switch (Game1.player.FacingDirection)
+        {
+            case 0: facing.Y--; break;
+            case 1: facing.X++; break;
+            case 2: facing.Y++; break;
+            case 3: facing.X--; break;
+        }
+        if (!IsCounterTile(facing) && !IsCounterTile(e.Cursor.GrabTile.ToPoint()) && !IsCounterTile(e.Cursor.Tile.ToPoint()))
+            return;
+        this.context.Helper.Input.Suppress(e.Button);
+        this.OpenCounterMenu(Game1.player, facing);
+    }
+
+    private static bool IsRestaurantInterior(GameLocation location)
+    {
+        string path = location.mapPath.Value ?? "";
+        return location.NameOrUniqueName == ModContext.RestaurantLocation || path.EndsWith("_FastFoodBuildingInterior", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool IsCounterTile(Point tile) => tile.Y == 5 && tile.X >= 14 && tile.X <= 18;
+
+    private bool HandleCounterAction(GameLocation location, string[] args, Farmer who, Point tile)
     {
         if (!ReferenceEquals(who, Game1.player))
             return false;
+        this.OpenCounterMenu(who, tile);
+        return true;
+    }
 
+    private void OpenCounterMenu(Farmer who, Point tile)
+    {
+        if (Game1.ticks - this.lastOpenTick < 15)
+            return;
+        this.lastOpenTick = Game1.ticks;
         DevLog.Say("counter action used at tile ", tile.X + "," + tile.Y);
-
         List<KeyValuePair<string, string>> choices = new List<KeyValuePair<string, string>>
         {
             new KeyValuePair<string, string>(AnswerMain, "Main Menu"),
@@ -45,10 +84,7 @@ internal sealed class CounterMenuService
             new KeyValuePair<string, string>(AnswerSeasonal, "Seasonal"),
             new KeyValuePair<string, string>(AnswerCancel, "Never mind")
         };
-
-        // ChoiceMenu (not the vanilla question box) so the back button, the X and a tap outside always close it.
         ChoiceMenu.Show("What would you like to order?", choices, answer => this.OnAnswer(Game1.player, answer));
-        return true;
     }
 
     private void OnAnswer(Farmer who, string answer)

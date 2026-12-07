@@ -112,10 +112,6 @@ internal sealed class KioskService
         if ((!e.Button.IsActionButton() && e.Button != SButton.MouseLeft) || !Context.IsWorldReady || !Context.IsPlayerFree)
             return;
 
-        // Walking away must never open the kiosk: ignore every press while the player is moving.
-        if (Game1.player.isMoving())
-            return;
-
         // Right after the picker closed (or while it keeps being cancelled) do nothing and do not swallow the press,
         // so the player can simply walk away.
         if (Game1.ticks < this.blockedUntilTick)

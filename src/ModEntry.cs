@@ -34,6 +34,7 @@ internal sealed partial class ModEntry : Mod
     private WindexDrinkController windexDrink = null!;
     private CounterMenuService counter = null!;
     private KioskService kiosk = null!;
+    private SafeNpcPathfinding safeNpcPathfinding = null!;
     private BusStopGuardService busStopGuard = null!;
 
     private AnnouncementState state = new();
@@ -61,6 +62,7 @@ internal sealed partial class ModEntry : Mod
         this.windexDrink = new WindexDrinkController(this.context);
         this.counter = new CounterMenuService(this.context);
         this.kiosk = new KioskService(this.context);
+        this.safeNpcPathfinding = new SafeNpcPathfinding(this.Monitor);
         this.busStopGuard = new BusStopGuardService(this.context, () => this.FarmPlacementMode, () => this.SetFarmPlacementMode(true, true));
 
         this.counter.Register();
@@ -163,6 +165,8 @@ internal sealed partial class ModEntry : Mod
     {
         this.windexDrink.OnUpdateTicked();
         this.kiosk.OnUpdateTicked();
+        if (e.IsMultipleOf(15))
+            this.safeNpcPathfinding.Update();
         DevLog.SafeTick();
         this.busStopGuard.OnUpdateTicked(e);
         this.UpdateRestaurantManagement(e);
@@ -177,6 +181,7 @@ internal sealed partial class ModEntry : Mod
         if (ChoiceMenu.TryHandleBackButton(e, this.Helper))
             return;
 
+        this.counter.OnButtonPressed(e);
         this.doors.OnButtonPressed(e);
         this.kiosk.OnButtonPressed(e);
     }
