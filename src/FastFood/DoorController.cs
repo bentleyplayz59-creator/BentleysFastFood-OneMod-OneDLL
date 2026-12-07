@@ -79,7 +79,7 @@ internal sealed class DoorController
         DevLog.Say("action button pressed near a door tile: ", door.DoorId);
 
         Point playerTile = player.TilePoint;
-        if (Math.Abs(playerTile.X - cursorTile.X) > 2 || Math.Abs(playerTile.Y - cursorTile.Y) > 2)
+        if (Math.Abs(playerTile.X - door.Tile.X) > 2 || Math.Abs(playerTile.Y - door.Tile.Y) > 2)
         {
             DevLog.Say("door tile found but the player is more than 2 tiles away, ignored");
             return;
