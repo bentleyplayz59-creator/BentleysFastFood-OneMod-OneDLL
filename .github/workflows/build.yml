@@ -25,11 +25,11 @@ jobs:
     steps:
       # 1. Download the repository source
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       # 2. Install the required .NET SDK (Stardew Valley 1.6 / SMAPI 4 mods are net6.0)
       - name: Set up .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 6.0.x
 
@@ -151,7 +151,7 @@ jobs:
 
       # 12. Upload the finished artifact
       - name: Upload build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: BentleysFastFood
           path: release/BentleysFastFood.zip
