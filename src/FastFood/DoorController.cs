@@ -49,8 +49,10 @@ internal sealed class DoorController
         this.doorTiles.Add(new DoorTile(MainEntrance, new Point(34, 15), restaurant, new Point(15, 12), IsBusStopMap));
         this.doorTiles.Add(new DoorTile(MainEntrance, new Point(68, 25), restaurant, new Point(15, 12), IsForestMap));
         this.doorTiles.Add(new DoorTile(MainEntrance, new Point(69, 25), restaurant, new Point(15, 12), IsForestMap));
-        this.doorTiles.Add(new DoorTile(BedroomEntrance, new Point(22, 3), bedroom, new Point(6, 9), loc => loc.Name == restaurant));
-        this.doorTiles.Add(new DoorTile(BedroomEntrance, new Point(23, 3), bedroom, new Point(7, 9), loc => loc.Name == restaurant));
+        this.doorTiles.Add(new DoorTile(BedroomEntrance, new Point(22, 3), bedroom, new Point(6, 9), loc => loc.NameOrUniqueName == restaurant));
+        this.doorTiles.Add(new DoorTile(BedroomEntrance, new Point(23, 3), bedroom, new Point(7, 9), loc => loc.NameOrUniqueName == restaurant));
+        this.doorTiles.Add(new DoorTile(BedroomEntrance, new Point(22, 2), bedroom, new Point(6, 9), loc => loc.NameOrUniqueName == restaurant));
+        this.doorTiles.Add(new DoorTile(BedroomEntrance, new Point(23, 2), bedroom, new Point(7, 9), loc => loc.NameOrUniqueName == restaurant));
     }
 
     public void OnButtonPressed(ButtonPressedEventArgs e)
