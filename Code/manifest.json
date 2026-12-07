@@ -5,5 +5,12 @@
   "Description": "One DLL for Bentley's Fast Food, including Bus Stop conflict detection, farm placement mode, restaurant management menu, safe building placement and Robin demolition shortcut.",
   "UniqueID": "BentleyPlayz.FastFoodUsefulStuff.Smapi",
   "EntryDll": "BentleyPlayz.FastFoodUsefulStuff.Smapi.dll",
-  "MinimumApiVersion": "4.1.10"
+  "MinimumApiVersion": "4.1.10",
+  "Dependencies": [
+    {
+      "UniqueID": "Pathoschild.ContentPatcher",
+      "MinimumVersion": "2.9.1",
+      "IsRequired": true
+    }
+  ]
 }
