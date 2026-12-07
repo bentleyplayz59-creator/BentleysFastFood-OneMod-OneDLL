@@ -10,31 +10,21 @@ using StardewValley.TerrainFeatures;
 namespace BentleyPlayz.FastFoodUsefulStuff.Smapi.BusStopGuard;
 
 /// <summary>
-/// Keeps the restaurant on the Bus Stop in place (re-requests Maps/BusStop when the Content Patcher
-/// relocation is missing) and clears the trees/bushes that grow on the restaurant lawn.
-/// This is the old standalone BusStopGuard DLL, now a service of the one mod. It has no event
-/// subscriptions of its own: ModEntry forwards the events.
+/// Checks the restaurant relocation only after the local player enters the Bus Stop.
+/// Startup, save-load, day-start and asset-load events never trigger a conflict check.
 /// </summary>
 internal sealed class BusStopGuardService
 {
     private const string BusStopName = "BusStop";
-    private const string BusStopAsset = "Maps/BusStop";
-
-    private static readonly (int X, int Y, string Contains)[] Probes =
-    {
-        (33, 15, "BentleysRestaurant"),
-        (34, 15, "BentleysRestaurant"),
-        (37, 15, "Bentley's Fast Food")
-    };
 
     private readonly ModContext context;
     private readonly Func<bool> isFarmPlacementMode;
     private readonly Action enableFarmPlacementMode;
 
     private int pendingVerifyTicks = -1;
+    private bool verifiedThisVisit;
     private bool clearedThisVisit;
     private int lastClearDay = -1;
-    private bool forceClear;
 
     private BusStopGuardConfig Config => this.context.Config.BusStopGuard;
 
@@ -52,15 +42,12 @@ internal sealed class BusStopGuardService
 
     public void Start()
     {
-        this.context.Monitor.Log("Bus Stop guard started (part of Bentley's Fast Food).", LogLevel.Debug);
+        this.context.Monitor.Log("Bus Stop guard ready; conflict checks are deferred until the player enters the Bus Stop.", LogLevel.Debug);
     }
-
-    // ---- events, forwarded by ModEntry ----
 
     public void OnSaveLoaded()
     {
         this.ResetState();
-        this.pendingVerifyTicks = 120;
     }
 
     public void OnReturnedToTitle()
@@ -70,19 +57,13 @@ internal sealed class BusStopGuardService
 
     public void OnDayStarted()
     {
-        if (!this.Active)
-            return;
-
-        if (Game1.year > 1 && Game1.season == Season.Spring && Game1.dayOfMonth == 1)
-            this.context.Monitor.Log("New in-game year detected: will verify the Bus Stop relocation.", LogLevel.Info);
-
-        this.pendingVerifyTicks = 120;
+        // Deliberately do not inspect the Bus Stop at day start.
     }
 
     public void OnAssetReady(AssetReadyEventArgs e)
     {
-        if (e.NameWithoutLocale.IsEquivalentTo(BusStopAsset, false) && this.Active)
-            this.pendingVerifyTicks = Math.Max(this.pendingVerifyTicks, 10);
+        // Asset loading is not evidence of a player entering the restaurant's footprint.
+        // The check is intentionally deferred to OnWarped.
     }
 
     public void OnWarped(WarpedEventArgs e)
@@ -93,35 +74,42 @@ internal sealed class BusStopGuardService
         if (e.NewLocation?.NameOrUniqueName == BusStopName)
         {
             this.clearedThisVisit = false;
-            this.pendingVerifyTicks = Math.Max(this.pendingVerifyTicks, 5);
+            this.verifiedThisVisit = false;
+            // Give Content Patcher time to finish applying the location patches.
+            this.pendingVerifyTicks = 120;
+        }
+        else if (e.OldLocation?.NameOrUniqueName == BusStopName)
+        {
+            this.pendingVerifyTicks = -1;
+            this.verifiedThisVisit = false;
         }
     }
 
     public void OnUpdateTicked(UpdateTickedEventArgs e)
     {
-        if (!this.Active)
+        if (!this.Active || this.isFarmPlacementMode())
             return;
 
-        if (this.pendingVerifyTicks >= 0 && --this.pendingVerifyTicks < 0)
-            this.VerifyAndRecover("scheduled check");
-
-        if (this.InBusStop() && e.IsMultipleOf((uint)Math.Max(10, this.Config.CheckIntervalTicks)))
+        if (!this.InBusStop())
         {
-            if (this.pendingVerifyTicks < 0 && !this.IsRelocationApplied())
-                this.VerifyAndRecover("relocation missing while in Bus Stop");
-            else
-                this.TryClear();
+            this.pendingVerifyTicks = -1;
+            this.verifiedThisVisit = false;
+            return;
         }
-    }
 
-    // ---- logic ----
+        if (this.pendingVerifyTicks >= 0 && --this.pendingVerifyTicks < 0)
+            this.VerifyAndRecover("player entered Bus Stop");
+
+        if (this.verifiedThisVisit && e.IsMultipleOf((uint)Math.Max(10, this.Config.CheckIntervalTicks)))
+            this.TryClear();
+    }
 
     private void ResetState()
     {
         this.pendingVerifyTicks = -1;
+        this.verifiedThisVisit = false;
         this.clearedThisVisit = false;
         this.lastClearDay = -1;
-        this.forceClear = false;
     }
 
     private bool InBusStop()
@@ -135,40 +123,39 @@ internal sealed class BusStopGuardService
         if (busStop?.Map == null)
             return false;
 
-        foreach ((int x, int y, string contains) in Probes)
-        {
-            string? action = busStop.doesTileHaveProperty(x, y, "Action", "Buildings", false);
-            if (action == null || !action.Contains(contains))
-                return false;
-        }
+        string? leftDoor = busStop.doesTileHaveProperty(33, 15, "Action", "Buildings", false);
+        string? rightDoor = busStop.doesTileHaveProperty(34, 15, "Action", "Buildings", false);
+        string? poster = busStop.doesTileHaveProperty(37, 15, "Action", "Buildings", false);
 
-        return true;
+        return leftDoor?.Contains("BentleysRestaurant", StringComparison.OrdinalIgnoreCase) == true
+            && rightDoor?.Contains("BentleysRestaurant", StringComparison.OrdinalIgnoreCase) == true
+            && poster?.Contains("Bentley's Fast Food", StringComparison.OrdinalIgnoreCase) == true;
     }
 
     private void VerifyAndRecover(string reason)
     {
+        this.pendingVerifyTicks = -1;
+
         if (this.IsRelocationApplied())
         {
+            this.verifiedThisVisit = true;
             if (this.Config.VerboseLogging)
-                this.context.Monitor.Log($"Relocation intact ({reason}).", LogLevel.Debug);
+                this.context.Monitor.Log($"Bus Stop restaurant markers verified ({reason}).", LogLevel.Debug);
             return;
         }
 
-        // A missing marker after the delayed map check means the Bus Stop patch
-        // was replaced or blocked. Switch to farm placement instead of retrying.
-        this.pendingVerifyTicks = -1;
-        this.forceClear = false;
-        this.context.Monitor.Log($"The restaurant's Bus Stop markers are missing or replaced ({reason}). Enabling Farm Placement Mode.", LogLevel.Warn);
+        this.verifiedThisVisit = false;
+        this.context.Monitor.Log($"The restaurant's Bus Stop markers were not found after entering the area ({reason}). Enabling Farm Placement Mode once.", LogLevel.Warn);
         this.enableFarmPlacementMode();
     }
 
     private void TryClear()
     {
-        if (!Context.IsMainPlayer || !Context.IsPlayerFree || this.clearedThisVisit || this.pendingVerifyTicks >= 0 || !this.IsRelocationApplied())
+        if (!Context.IsMainPlayer || !Context.IsPlayerFree || this.clearedThisVisit || !this.verifiedThisVisit)
             return;
 
         int totalDays = Game1.Date.TotalDays;
-        if (!this.forceClear && this.Config.ClearOncePerDay && this.lastClearDay == totalDays)
+        if (this.Config.ClearOncePerDay && this.lastClearDay == totalDays)
         {
             this.clearedThisVisit = true;
             return;
@@ -180,7 +167,6 @@ internal sealed class BusStopGuardService
             this.ClearLocation(location);
             this.clearedThisVisit = true;
             this.lastClearDay = totalDays;
-            this.forceClear = false;
         }
     }
 

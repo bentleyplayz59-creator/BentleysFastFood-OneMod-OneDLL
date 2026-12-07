@@ -73,7 +73,7 @@ internal sealed partial class ModEntry
 
     internal void SetFarmPlacementMode(bool enabled, bool automaticFallback = false)
     {
-        if (this.farmPlacementMode == enabled && !automaticFallback) return;
+        if (this.farmPlacementMode == enabled) return;
         this.farmPlacementMode = enabled;
         this.Helper.Data.WriteSaveData(FarmModeKey, enabled ? "true" : "false");
         this.refreshRestaurantPatches = true;
@@ -84,7 +84,7 @@ internal sealed partial class ModEntry
             : enabled ? "Farm Placement Mode is ON. Open Bentley's Fast Food Settings to build or move the restaurant."
             : "Farm Placement Mode is OFF. The restaurant will use its normal Bus Stop location when available.";
         Game1.addHUDMessage(new HUDMessage(message, 2));
-        Game1.chatBox?.addMessage(message, Color.Yellow);
+        if (!automaticFallback) Game1.chatBox?.addMessage(message, Color.Yellow);
         this.Monitor.Log(message, automaticFallback ? LogLevel.Warn : LogLevel.Info);
         if (enabled) this.ReconcileBentley(); else this.RestoreBentleyToRestaurant();
     }
