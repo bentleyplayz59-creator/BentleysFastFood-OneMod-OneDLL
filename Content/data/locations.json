@@ -40,11 +40,11 @@
       }
     },
     {
-      "LogName": "World map: marker for the restaurant interior and Bentley's bedroom (one patch, both positions inside the new area; pixel position is an estimate)",
+      "LogName": "World map: add restaurant and bedroom markers to the Valley region",
       "Action": "EditData",
       "Target": "Data/WorldMap",
       "TargetField": [
-        "Default",
+        "Valley",
         "MapAreas"
       ],
       "Entries": {
@@ -97,19 +97,34 @@
       "Target": "Maps/{{ModId}}_BentleyBedroom",
       "MapTiles": [
         {
-          "Position": { "X": 9, "Y": 5 },
+          "Position": {
+            "X": 9,
+            "Y": 5
+          },
           "Layer": "Buildings",
-          "SetProperties": { "Passable": "T" }
+          "SetProperties": {
+            "Passable": "T"
+          }
         },
         {
-          "Position": { "X": 10, "Y": 5 },
+          "Position": {
+            "X": 10,
+            "Y": 5
+          },
           "Layer": "Buildings",
-          "SetProperties": { "Passable": "T" }
+          "SetProperties": {
+            "Passable": "T"
+          }
         },
         {
-          "Position": { "X": 11, "Y": 5 },
+          "Position": {
+            "X": 11,
+            "Y": 5
+          },
           "Layer": "Buildings",
-          "SetProperties": { "Passable": "T" }
+          "SetProperties": {
+            "Passable": "T"
+          }
         }
       ]
     },
@@ -127,28 +142,48 @@
       "Target": "Maps/{{ModId}}_FastFoodInterior",
       "MapTiles": [
         {
-          "Position": { "X": 22, "Y": 3 },
+          "Position": {
+            "X": 22,
+            "Y": 3
+          },
           "Layer": "Buildings",
           "SetTilesheet": "z_BentleyBedroom",
           "SetIndex": 77,
-          "SetProperties": { "Action": "Warp 6 9 {{ModId}}_BentleysBedroom" }
+          "SetProperties": {
+            "Action": "Warp 6 9 {{ModId}}_BentleysBedroom"
+          }
         },
         {
-          "Position": { "X": 23, "Y": 3 },
+          "Position": {
+            "X": 23,
+            "Y": 3
+          },
           "Layer": "Buildings",
           "SetTilesheet": "z_BentleyBedroom",
           "SetIndex": 78,
-          "SetProperties": { "Action": "Warp 7 9 {{ModId}}_BentleysBedroom" }
+          "SetProperties": {
+            "Action": "Warp 7 9 {{ModId}}_BentleysBedroom"
+          }
         },
         {
-          "Position": { "X": 22, "Y": 2 },
+          "Position": {
+            "X": 22,
+            "Y": 2
+          },
           "Layer": "Buildings",
-          "SetProperties": { "Action": "Warp 6 9 {{ModId}}_BentleysBedroom" }
+          "SetProperties": {
+            "Action": "Warp 6 9 {{ModId}}_BentleysBedroom"
+          }
         },
         {
-          "Position": { "X": 23, "Y": 2 },
+          "Position": {
+            "X": 23,
+            "Y": 2
+          },
           "Layer": "Buildings",
-          "SetProperties": { "Action": "Warp 7 9 {{ModId}}_BentleysBedroom" }
+          "SetProperties": {
+            "Action": "Warp 7 9 {{ModId}}_BentleysBedroom"
+          }
         }
       ]
     },

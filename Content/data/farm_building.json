@@ -35,7 +35,8 @@
           },
           "IndoorMap": "{{ModId}}_FastFoodBuildingInterior",
           "IndoorMapType": "StardewValley.Shed",
-          "BuildCondition": "BENTLEYPLAYZ_FASTFOOD_FARM_MODE, BUILDINGS_CONSTRUCTED All BentleyPlayz.FastFoodUsefulStuff_RestaurantBuilding 0 0 true"
+          "BuildCondition": "BENTLEYPLAYZ_FASTFOOD_FARM_MODE, BUILDINGS_CONSTRUCTED All BentleyPlayz.FastFoodUsefulStuff_RestaurantBuilding 0 0 true",
+          "CollisionMap": "XXXXXXXX\nXXXXXXXX\nXXXXXXXX\nXXXXXXXX\nXXXXXXXX\nXXXXXXXX\nXXXOOXXX"
         }
       }
     }
