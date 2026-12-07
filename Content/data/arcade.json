@@ -27,6 +27,26 @@
         },
         {
           "Position": {
+            "X": 28,
+            "Y": 3
+          },
+          "Layer": "Buildings",
+          "SetProperties": {
+            "Action": "Arcade_Prairie"
+          }
+        },
+        {
+          "Position": {
+            "X": 28,
+            "Y": 4
+          },
+          "Layer": "Buildings",
+          "SetProperties": {
+            "Action": "Arcade_Prairie"
+          }
+        },
+        {
+          "Position": {
             "X": 29,
             "Y": 3
           },
@@ -38,6 +58,26 @@
         {
           "Position": {
             "X": 29,
+            "Y": 4
+          },
+          "Layer": "Buildings",
+          "SetProperties": {
+            "Action": "Arcade_Minecart"
+          }
+        },
+        {
+          "Position": {
+            "X": 30,
+            "Y": 3
+          },
+          "Layer": "Buildings",
+          "SetProperties": {
+            "Action": "Arcade_Minecart"
+          }
+        },
+        {
+          "Position": {
+            "X": 30,
             "Y": 4
           },
           "Layer": "Buildings",

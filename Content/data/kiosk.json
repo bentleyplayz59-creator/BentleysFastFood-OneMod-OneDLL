@@ -47,6 +47,9 @@
       "Target": "Data/Events/BusStop",
       "Entries": {
         "{{ModId}}_KioskIntro/f {{ModId}}_Bentley 500/t 600 2200": "continue/34 18/farmer 34 21 0 {{ModId}}_Bentley 34 17 2/skippable/pause 600/move {{ModId}}_Bentley 0 2 2/pause 300/emote {{ModId}}_Bentley 16/speak {{ModId}}_Bentley \"@! Perfect timing. I've been working on something, and you're the first to see it.$1\"/pause 400/speak {{ModId}}_Bentley \"Meet Bentley's Restaurant Kiosk. Put it down anywhere, tap it, and pick Desserts, Food or Seasonal. Breakfast is on there all day, too.$0\"/pause 500/speak {{ModId}}_Bentley \"And because you've been such a good friend, the kiosk gives you three deals a day: 10% off, just for you.$1\"/pause 400/action MarkCraftingRecipeKnown Current {{ModId}}_RestaurantKiosk/action AddMail Current {{ModId}}_KioskLetter Tomorrow/message \"Bentley showed you how to craft the Restaurant Kiosk!\"/speak {{ModId}}_Bentley \"The plans are yours now. Wood, iron and a little quartz, that's all it takes. I'll even mail you a free one tomorrow.$5\"/pause 500/end"
+      },
+      "When": {
+        "BentleyPlayz.FastFoodUsefulStuff.Smapi/FarmPlacementMode": "false"
       }
     },
     {
@@ -70,6 +73,17 @@
             "AddMail Current {{ModId}}_KioskLetter Now"
           ]
         }
+      }
+    },
+    {
+      "LogName": "3.17.1: farm-placement kiosk introduction plays on the farm, not at the Bus Stop",
+      "Action": "EditData",
+      "Target": "Data/Events/Farm",
+      "Entries": {
+        "{{ModId}}_KioskIntroFarm/f {{ModId}}_Bentley 500/t 600 2200": "continue/64 15/farmer 64 16 0 {{ModId}}_Bentley 66 15 2/skippable/pause 600/move {{ModId}}_Bentley 0 2 2/pause 300/emote {{ModId}}_Bentley 16/speak {{ModId}}_Bentley \"@! Perfect timing. I've been working on something, and you're the first to see it.$1\"/pause 400/speak {{ModId}}_Bentley \"Meet Bentley's Restaurant Kiosk. Put it down anywhere, tap it, and pick Desserts, Food or Seasonal. Breakfast is on there all day, too.$0\"/pause 500/speak {{ModId}}_Bentley \"And because you've been such a good friend, the kiosk gives you three deals a day: 10% off, just for you.$1\"/pause 400/action MarkCraftingRecipeKnown Current {{ModId}}_RestaurantKiosk/action AddMail Current {{ModId}}_KioskLetter Tomorrow/message \"Bentley showed you how to craft the Restaurant Kiosk!\"/speak {{ModId}}_Bentley \"The plans are yours now. Wood, iron and a little quartz, that's all it takes. I'll even mail you a free one tomorrow.$5\"/pause 500/end"
+      },
+      "When": {
+        "BentleyPlayz.FastFoodUsefulStuff.Smapi/FarmPlacementMode": "true"
       }
     }
   ]

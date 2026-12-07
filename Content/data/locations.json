@@ -194,6 +194,86 @@
       "MapProperties": {
         "Light": "8 7 4  8 11 4  12 7 4  12 11 4  16 7 4  16 11 4  20 7 4  20 11 4  24 7 4  24 11 4  11 3 4  15 3 4  19 3 4  28 6 5  28 10 5  28 2 4  3 6 5  3 10 5  3 2 4"
       }
+    },
+    {
+      "LogName": "3.17.1: force the Bus Stop entrance tiles to remain solid",
+      "Action": "EditMap",
+      "Target": "Maps/BusStop",
+      "MapTiles": [
+        {
+          "Position": {
+            "X": 33,
+            "Y": 15
+          },
+          "Layer": "Buildings",
+          "SetProperties": {
+            "Passable": "F"
+          }
+        },
+        {
+          "Position": {
+            "X": 34,
+            "Y": 15
+          },
+          "Layer": "Buildings",
+          "SetProperties": {
+            "Passable": "F"
+          }
+        }
+      ],
+      "When": {
+        "BentleyPlayz.FastFoodUsefulStuff.Smapi/FarmPlacementMode": "false"
+      },
+      "Update": "OnLocationChange, OnTimeChange"
+    },
+    {
+      "LogName": "3.17.1: force the staff bedroom door leaves solid; only the lower door tiles are interactive",
+      "Action": "EditMap",
+      "Target": "Maps/{{ModId}}_FastFoodInterior",
+      "MapTiles": [
+        {
+          "Position": {
+            "X": 22,
+            "Y": 3
+          },
+          "Layer": "Buildings",
+          "SetProperties": {
+            "Passable": "F",
+            "Action": "Warp 6 9 {{ModId}}_BentleysBedroom"
+          }
+        },
+        {
+          "Position": {
+            "X": 23,
+            "Y": 3
+          },
+          "Layer": "Buildings",
+          "SetProperties": {
+            "Passable": "F",
+            "Action": "Warp 7 9 {{ModId}}_BentleysBedroom"
+          }
+        },
+        {
+          "Position": {
+            "X": 22,
+            "Y": 2
+          },
+          "Layer": "Buildings",
+          "SetProperties": {
+            "Action": ""
+          }
+        },
+        {
+          "Position": {
+            "X": 23,
+            "Y": 2
+          },
+          "Layer": "Buildings",
+          "SetProperties": {
+            "Action": ""
+          }
+        }
+      ]
     }
   ]
 }

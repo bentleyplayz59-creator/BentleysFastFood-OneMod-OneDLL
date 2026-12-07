@@ -49,7 +49,19 @@ internal sealed class CounterMenuService
             case 2: facing.Y++; break;
             case 3: facing.X--; break;
         }
-        if (!IsCounterTile(facing) && !IsCounterTile(e.Cursor.GrabTile.ToPoint()) && !IsCounterTile(e.Cursor.Tile.ToPoint()))
+        Point grab = e.Cursor.GrabTile.ToPoint();
+        Point cursor = e.Cursor.Tile.ToPoint();
+
+        // Dessert Corner counter: open its shop directly. The counter is three tiles wide at (2-4,4),
+        // with the player standing on the mat below it. This handles Android touch input consistently.
+        if (IsDessertCounterTile(facing) || IsDessertCounterTile(grab) || IsDessertCounterTile(cursor))
+        {
+            this.context.Helper.Input.Suppress(e.Button);
+            this.OpenShop("BentleyPlayz.FastFoodUsefulStuff_DessertKiosk");
+            return;
+        }
+
+        if (!IsCounterTile(facing) && !IsCounterTile(grab) && !IsCounterTile(cursor))
             return;
         this.context.Helper.Input.Suppress(e.Button);
         this.OpenCounterMenu(Game1.player, facing);
@@ -62,6 +74,8 @@ internal sealed class CounterMenuService
     }
 
     private static bool IsCounterTile(Point tile) => tile.Y == 5 && tile.X >= 14 && tile.X <= 18;
+
+    private static bool IsDessertCounterTile(Point tile) => tile.Y == 4 && tile.X >= 2 && tile.X <= 4;
 
     private bool HandleCounterAction(GameLocation location, string[] args, Farmer who, Point tile)
     {

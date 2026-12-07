@@ -171,10 +171,9 @@ internal sealed class ChoiceMenu : IClickableMenu
             }
         }
 
-        // A tap or click outside the box closes it (this is the touch-screen "back").
-        Rectangle box = new Rectangle(base.xPositionOnScreen, base.yPositionOnScreen, base.width, base.height);
-        if (!box.Contains(x, y))
-            Cancel();
+        // Ignore taps outside the menu. Android touch coordinates can land outside the
+        // rendered frame after viewport scaling; dismissing here made the picker vanish
+        // before the player could select an item. Use the explicit Cancel row or device back button.
     }
 
     public override void receiveRightClick(int x, int y, bool playSound = true)
