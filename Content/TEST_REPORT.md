@@ -1,3 +1,11 @@
+## 3.17.2 source corrections (static review; Android runtime test still required)
+- Farm-placement assets and the building definition are available only while placement mode is enabled or a farm restaurant already exists; the existing building definition is retained for save compatibility.
+- Bentley and the Restaurant Robot have separate conditional schedules for Bus Stop mode, farm mode before construction, and farm mode after construction. Farm-mode schedules target the constructed building interior through the FarmRestaurantLocation token.
+- Bus Stop front-door tiles and all four staff-door tiles explicitly set Passable=F; only the lower staff-door tiles retain the Warp action.
+- Arcade actions are assigned only to the two cabinet tiles identified in the current restaurant TMX: (28,4) and (30,4).
+- Counter taps from across the room remain intentional and supported.
+- Not yet verified in-game: NPC pathfinding between the bedroom and a placed farm building, door collision on Android, remote counter taps, and arcade launch.
+
 # Test report - 3.13.3 (NOT tested in game) + 3.13.2 (NOT tested in game) + 3.11.2 (tested in game)
 
 **3.13.3 note (Dessert Corner / arcade visual polish):** checked outside the game only. The game, SMAPI and Content Patcher were not available, so no SMAPI log was read.

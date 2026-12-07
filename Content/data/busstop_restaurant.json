@@ -67,7 +67,8 @@
           },
           "Layer": "Buildings",
           "SetProperties": {
-            "Action": "Warp 15 12 {{ModId}}_BentleysRestaurant"
+            "Action": "Warp 15 12 {{ModId}}_BentleysRestaurant",
+            "Passable": "F"
           }
         },
         {
@@ -77,7 +78,8 @@
           },
           "Layer": "Buildings",
           "SetProperties": {
-            "Action": "Warp 15 12 {{ModId}}_BentleysRestaurant"
+            "Action": "Warp 15 12 {{ModId}}_BentleysRestaurant",
+            "Passable": "F"
           }
         }
       ],

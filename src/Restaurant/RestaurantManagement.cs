@@ -24,6 +24,7 @@ internal sealed partial class ModEntry
     internal const string RestaurantBuildingId = "BentleyPlayz.FastFoodUsefulStuff_RestaurantBuilding";
     private const string FarmModeKey = "FastFoodFarmPlacementMode";
     private bool farmPlacementMode, refreshRestaurantPatches;
+    private bool? lastFarmRestaurantBuilt;
     private NPC? cachedBentley;
     private RestaurantAccessMenu? pendingMenu;
     private string pendingReturnLocation = "";
@@ -37,6 +38,14 @@ internal sealed partial class ModEntry
         IContentPatcherApi? api = this.Helper.ModRegistry.GetApi<IContentPatcherApi>("Pathoschild.ContentPatcher");
         if (api is null) { this.Monitor.Log("Content Patcher API unavailable; farm-mode token wasn't registered.", LogLevel.Error); return; }
         api.RegisterToken(this.ModManifest, "FarmPlacementMode", () => new[] { this.FarmPlacementMode ? "true" : "false" });
+        api.RegisterToken(this.ModManifest, "FarmRestaurantBuilt", () => new[] { this.FarmRestaurantBuilt() ? "true" : "false" });
+        api.RegisterToken(this.ModManifest, "FarmRestaurantAvailable", () => new[] { (this.FarmPlacementMode || this.RestaurantExists()) ? "true" : "false" });
+        api.RegisterToken(this.ModManifest, "FarmRestaurantLocation", () =>
+        {
+            Building? building = this.GetFarmRestaurantBuilding();
+            string? name = building?.indoors.Value?.NameOrUniqueName;
+            return string.IsNullOrWhiteSpace(name) ? null : new[] { name };
+        });
     }
 
     private void OnRestaurantSaveLoaded()
@@ -45,13 +54,15 @@ internal sealed partial class ModEntry
         this.farmPlacementMode = string.Equals(saved, "true", StringComparison.OrdinalIgnoreCase);
         this.refreshRestaurantPatches = true;
         this.cachedBentley = null;
+        this.lastFarmRestaurantBuilt = this.FarmRestaurantBuilt();
+        this.InvalidateFarmRestaurantAssets();
         this.ReconcileBentley();
         this.Monitor.Log($"Farm Placement Mode: {(this.farmPlacementMode ? "ON" : "OFF")}.", LogLevel.Info);
     }
     private void OnRestaurantReturnedToTitle()
     {
         this.farmPlacementMode = false; this.refreshRestaurantPatches = false; this.cachedBentley = null;
-        this.optionPages.Clear(); this.pendingMenu = null;
+        this.optionPages.Clear(); this.pendingMenu = null; this.lastFarmRestaurantBuilt = null;
     }
     private void OnRestaurantDayStarted() { this.refreshRestaurantPatches = true; this.ReconcileBentley(); }
     private void OnRestaurantTimeChanged(object? s, TimeChangedEventArgs e) { this.refreshRestaurantPatches = true; }
@@ -66,7 +77,16 @@ internal sealed partial class ModEntry
             this.Helper.GameContent.InvalidateCache("Data/Buildings");
             if (Game1.currentLocation?.NameOrUniqueName == "BusStop") Game1.currentLocation.reloadMap();
         }
-        if (e.IsMultipleOf(60)) this.ReconcileBentley();
+        if (e.IsMultipleOf(60))
+        {
+            this.ReconcileBentley();
+            bool built = this.FarmRestaurantBuilt();
+            if (this.lastFarmRestaurantBuilt != built)
+            {
+                this.lastFarmRestaurantBuilt = built;
+                this.InvalidateFarmRestaurantAssets();
+            }
+        }
         if (Game1.activeClickableMenu is GameMenu gm && gm.GetCurrentPage() is OptionsPage page && this.optionPages.Add(page))
             page.options.Add(new OptionsButton("Bentley's Fast Food Settings", () => Game1.activeClickableMenu = new RestaurantAccessMenu(this)));
     }
@@ -79,6 +99,7 @@ internal sealed partial class ModEntry
         this.refreshRestaurantPatches = true;
         this.Helper.GameContent.InvalidateCache("Maps/BusStop");
         this.Helper.GameContent.InvalidateCache("Data/Buildings");
+        this.InvalidateFarmRestaurantAssets();
         string message = automaticFallback
             ? "A conflict was detected in Bentley's Fast Food's Bus Stop space. Farm Placement Mode is now ON. Open Options > Bentley's Fast Food Settings to build it on your farm."
             : enabled ? "Farm Placement Mode is ON. Open Bentley's Fast Food Settings to build or move the restaurant."
@@ -90,6 +111,18 @@ internal sealed partial class ModEntry
     }
 
     internal bool RestaurantExists() => Game1.GetNumberBuildingsConstructed(RestaurantBuildingId, includeUnderConstruction: true) > 0;
+
+    private Building? GetFarmRestaurantBuilding() => Context.IsWorldReady ? Game1.getFarm().buildings.FirstOrDefault(p => p.buildingType.Value == RestaurantBuildingId) : null;
+    private bool FarmRestaurantBuilt() { Building? b = this.GetFarmRestaurantBuilding(); return b is not null && b.daysOfConstructionLeft.Value <= 0; }
+    private void InvalidateFarmRestaurantAssets()
+    {
+        this.Helper.GameContent.InvalidateCache("Data/Buildings");
+        this.Helper.GameContent.InvalidateCache("Maps/" + ModContext.ContentPackId + "_FastFoodBuildingInterior");
+        this.Helper.GameContent.InvalidateCache("Characters/schedules/" + ModContext.ContentPackId + "_Bentley");
+        this.Helper.GameContent.InvalidateCache("Characters/schedules/" + ModContext.ContentPackId + "_RestaurantRobot");
+        this.Helper.GameContent.InvalidateCache("Maps/BusStop");
+        if (Game1.currentLocation?.NameOrUniqueName == "BusStop") Game1.currentLocation.reloadMap();
+    }
     internal bool CanDeleteRestaurant
     {
         get
@@ -138,7 +171,7 @@ internal sealed partial class ModEntry
     internal void OpenRestaurantDelete(RestaurantAccessMenu parent)
     {
         Building? b=Context.IsWorldReady?Game1.getFarm().buildings.FirstOrDefault(p=>p.buildingType.Value==RestaurantBuildingId):null;
-        if(b is null||b.daysOfConstructionLeft.Value>0||b.daysUntilUpgrade.Value>0)
+        if(!this.FarmPlacementMode||b is null||b.daysOfConstructionLeft.Value>0||b.daysUntilUpgrade.Value>0)
         {Game1.addHUDMessage(new HUDMessage("The restaurant must be fully built before Robin can demolish it.",3));Game1.playSound("cancel");return;}
         int offset=Game1.currentSeason switch{"spring"=>0,"summer"=>28,"fall"=>56,"winter"=>84,_=>0};
         int day=(offset+Game1.dayOfMonth-1)%7; bool tuesday=day==1,friday=day==4;
@@ -247,7 +280,7 @@ internal sealed class RestaurantAccessMenu : IClickableMenu
         b.Draw(Game1.fadeToBlackRect,Game1.graphics.GraphicsDevice.Viewport.Bounds,Color.Black*0.6f);IClickableMenu.drawTextureBox(b,this.xPositionOnScreen,this.yPositionOnScreen,this.width,this.height,Color.White);
         string t="Bentley's Fast Food Settings";float w=Game1.dialogueFont.MeasureString(t).X;b.DrawString(Game1.dialogueFont,t,new Vector2(this.xPositionOnScreen+(this.width-w)/2f,this.titleY),Game1.textColor);
         Lines(b,this.desc,this.left,this.descY,Game1.smallFont);Button(b,this.toggle,"Farm Placement Mode: "+(this.mod.FarmPlacementMode?"ON":"OFF"),Game1.textColor);
-        Button(b,this.build,"Build Restaurant",this.mod.RestaurantExists()?Color.Gray:Game1.textColor);Button(b,this.move,"Move Restaurant",this.mod.RestaurantExists()?Game1.textColor:Color.Gray);
-        Button(b,this.delete,"Delete Restaurant",this.mod.CanDeleteRestaurant?Game1.textColor:Color.Gray);Lines(b,this.foot,this.left,this.footY,Game1.smallFont);base.draw(b);this.drawMouse(b);
+        Button(b,this.build,"Build Restaurant",(!this.mod.FarmPlacementMode||this.mod.RestaurantExists())?Color.Gray:Game1.textColor);Button(b,this.move,"Move Restaurant",(!this.mod.FarmPlacementMode||!this.mod.RestaurantExists())?Color.Gray:Game1.textColor);
+        Button(b,this.delete,"Delete Restaurant",(!this.mod.FarmPlacementMode||!this.mod.CanDeleteRestaurant)?Color.Gray:Game1.textColor);Lines(b,this.foot,this.left,this.footY,Game1.smallFont);base.draw(b);this.drawMouse(b);
     }
 }

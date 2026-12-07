@@ -150,7 +150,8 @@
           "SetTilesheet": "z_BentleyBedroom",
           "SetIndex": 77,
           "SetProperties": {
-            "Action": "Warp 6 9 {{ModId}}_BentleysBedroom"
+            "Action": "Warp 6 9 {{ModId}}_BentleysBedroom",
+            "Passable": "F"
           }
         },
         {
@@ -162,7 +163,8 @@
           "SetTilesheet": "z_BentleyBedroom",
           "SetIndex": 78,
           "SetProperties": {
-            "Action": "Warp 7 9 {{ModId}}_BentleysBedroom"
+            "Action": "Warp 7 9 {{ModId}}_BentleysBedroom",
+            "Passable": "F"
           }
         },
         {
@@ -172,7 +174,8 @@
           },
           "Layer": "Buildings",
           "SetProperties": {
-            "Action": "Warp 6 9 {{ModId}}_BentleysBedroom"
+            "Action": "",
+            "Passable": "F"
           }
         },
         {
@@ -182,7 +185,8 @@
           },
           "Layer": "Buildings",
           "SetProperties": {
-            "Action": "Warp 7 9 {{ModId}}_BentleysBedroom"
+            "Action": "",
+            "Passable": "F"
           }
         }
       ]
@@ -260,7 +264,8 @@
           },
           "Layer": "Buildings",
           "SetProperties": {
-            "Action": ""
+            "Action": "",
+            "Passable": "F"
           }
         },
         {
@@ -270,7 +275,8 @@
           },
           "Layer": "Buildings",
           "SetProperties": {
-            "Action": ""
+            "Action": "",
+            "Passable": "F"
           }
         }
       ]
