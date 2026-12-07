@@ -33,12 +33,21 @@ jobs:
         with:
           dotnet-version: 6.0.x
 
-      # 3. Install the SMAPI build environment (the game references the code compiles against).
-      #    Taken from the example workflow. If this step cannot be resolved, it is skipped and
-      #    step 4 is used instead; the build in step 6 still fails loudly if no game references are found.
-      - name: Set up SMAPI build environment
-        continue-on-error: true
-        uses: Pathoschild/SMAPI-ModBuildWorkflow/add-build-environment@v1
+      # 3. Fetch the Stardew/SMAPI reference assemblies without the upstream
+      #    composite action's nested checkout@v4 (which emitted a Node.js 20 warning).
+      - name: Download game reference assemblies
+        uses: actions/checkout@v5
+        with:
+          repository: StardewModders/mod-reference-assemblies
+          fetch-tags: false
+          fetch-depth: 1
+          path: __mod_ref_assemblies
+
+      - name: Install game reference assemblies
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.steam/steam/steamapps/common"
+          mv __mod_ref_assemblies "$HOME/.steam/steam/steamapps/common/Stardew Valley"
 
       # 4. Fallback: if you put the game's reference DLLs in a "lib" folder in the repository
       #    (Stardew Valley.dll, StardewValley.GameData.dll, StardewModdingAPI.dll, MonoGame.Framework.dll,
