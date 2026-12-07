@@ -10,6 +10,7 @@ using StardewModdingAPI.Events;
 using StardewValley;
 using StardewValley.Buildings;
 using StardewValley.Menus;
+using BentleyPlayz.FastFoodUsefulStuff.Smapi.Shared;
 
 namespace BentleyPlayz.FastFoodUsefulStuff.Smapi;
 
