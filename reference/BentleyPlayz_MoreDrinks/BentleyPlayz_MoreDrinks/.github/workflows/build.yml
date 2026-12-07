@@ -1,0 +1,127 @@
+name: Build BentleyPlayz More Drinks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up .NET 6
+        uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: 6.0.x
+
+      - name: Fetch SMAPI reference assemblies
+        continue-on-error: true
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: StardewModders/mod-reference-assemblies
+          ref: main
+          fetch-tags: false
+          fetch-depth: 1
+          path: __mod_ref_assemblies
+
+      - name: Install SMAPI reference assemblies
+        continue-on-error: true
+        run: |
+          mkdir --parents "$HOME/.steam/steam/steamapps/common"
+          mv __mod_ref_assemblies "$HOME/.steam/steam/steamapps/common/Stardew Valley"
+
+      - name: Verify no Harmony dependency or patching code
+        run: |
+          if grep -RInE 'HarmonyLib|EnableHarmony|new Harmony|HarmonyMethod|AccessTools' src; then
+            echo "::error::Harmony references are forbidden in this project."
+            false
+          fi
+          echo "No Harmony references found in src/."
+
+      - name: Restore and compile the SMAPI DLL
+        run: |
+          dotnet restore src/BentleyMoreDrinks.csproj
+          dotnet build src/BentleyMoreDrinks.csproj -c Release --no-restore
+
+      - name: Verify automatic diagnostics hooks
+        run: |
+          grep -q 'Constants.LogDir' src/ModEntry.cs
+          grep -q 'SMAPI-latest.txt' src/ModEntry.cs
+          grep -q 'UpdateTicked' src/ModEntry.cs
+          grep -q 'diagnostics.log' src/ModEntry.cs
+          grep -q 'UnhandledException' src/ModEntry.cs
+          grep -q 'UnobservedTaskException' src/ModEntry.cs
+
+      - name: Install Pillow and generate Content Patcher content
+        run: |
+          python -m pip install --upgrade pip pillow
+          python tools/build_pack.py > build_pack.log 2>&1 || {
+            cat build_pack.log
+            while IFS= read -r line; do echo "::error::$line"; done < build_pack.log
+            false
+          }
+
+      - name: Generate redesigned cafe exterior (overrides legacy CafeExterior.png)
+        run: |
+          ASSET=dist/BentleyPlayz_MoreDrinks/Content/assets/CafeExterior.png
+          python tools/build_cafe_exterior.py "$ASSET"
+          python - "$ASSET" <<'PY'
+          import sys, hashlib
+          from PIL import Image
+          p = sys.argv[1]
+          im = Image.open(p)
+          assert im.size == (112, 128), im.size
+          van = Image.open("reference-assets/Buildings_Big Shed.png").convert("RGBA")
+          assert im.convert("RGBA").tobytes() != van.tobytes(), "CafeExterior.png is still the vanilla shed"
+          print("CafeExterior.png redesigned, size", im.size, "sha256", hashlib.sha256(open(p, "rb").read()).hexdigest())
+          PY
+
+      - name: Build cafe interior (walls and flooring)
+        run: python tools/build_cafe_interior.py dist/BentleyPlayz_MoreDrinks/Content
+
+      - name: Assemble installable SMAPI mod and Content Patcher pack
+        run: |
+          mkdir -p release/BentleyPlayz_MoreDrinks release/BentleyPlayz_MoreDrinks_Content
+          cp Code/manifest.json release/BentleyPlayz_MoreDrinks/manifest.json
+          cp src/bin/Release/net6.0/BentleyPlayz.MoreDrinks.dll release/BentleyPlayz_MoreDrinks/
+          cp -r dist/BentleyPlayz_MoreDrinks/Content/. release/BentleyPlayz_MoreDrinks_Content/
+          for f in \
+            release/BentleyPlayz_MoreDrinks/manifest.json \
+            release/BentleyPlayz_MoreDrinks/BentleyPlayz.MoreDrinks.dll \
+            release/BentleyPlayz_MoreDrinks_Content/manifest.json \
+            release/BentleyPlayz_MoreDrinks_Content/content.json \
+            release/BentleyPlayz_MoreDrinks_Content/assets/Drinks.png \
+            release/BentleyPlayz_MoreDrinks_Content/assets/Kiosk.png \
+            release/BentleyPlayz_MoreDrinks_Content/assets/CafeExterior.png \
+            release/BentleyPlayz_MoreDrinks_Content/assets/cafe-interior.tmx \
+            release/BentleyPlayz_MoreDrinks_Content/assets/kiosk-overlay.tmx \
+            release/BentleyPlayz_MoreDrinks_Content/Saloon_Collision_Grid.md; do
+            if [ -f "$f" ]; then
+              echo "Found packaged file: $f"
+            else
+              echo "::error::Missing packaged file: $f"
+              false
+            fi
+          done
+          DLL_COUNT=$(find release -name '*.dll' | wc -l)
+          echo "Packaged DLL count: $DLL_COUNT"
+          if [ "$DLL_COUNT" -ne 1 ]; then
+            echo "::error::Expected exactly one DLL in release, found $DLL_COUNT"
+            false
+          fi
+          echo "Packaging file checks passed; generated Content Patcher data was validated by tools/build_pack.py."
+      - name: Upload installable mod folder as artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: BentleyPlayz_MoreDrinks
+          path: release/
+          if-no-files-found: error
+          include-hidden-files: true

@@ -1,0 +1,15 @@
+{
+  "Name": "BentleyPlayz More Drinks",
+  "Author": "BentleyPlayz",
+  "Version": "1.2.3",
+  "Description": "Adds 100 coffees and teas, 100 learnable cooking recipes, a giftable Gideon NPC, custom buffs, and optional Saloon/Cafe modes.",
+  "UniqueID": "BentleyPlayz.MoreDrinks",
+  "EntryDll": "BentleyPlayz.MoreDrinks.dll",
+  "MinimumApiVersion": "4.0.0",
+  "Dependencies": [
+    {
+      "UniqueID": "Pathoschild.ContentPatcher",
+      "IsRequired": true
+    }
+  ]
+}

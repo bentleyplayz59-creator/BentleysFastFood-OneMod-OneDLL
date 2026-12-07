@@ -1,0 +1,102 @@
+name: Build BentleyPlayz More Drinks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 6
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 6.0.x
+
+      - name: Set up SMAPI build environment
+        continue-on-error: true
+        uses: Pathoschild/SMAPI-ModBuildWorkflow/add-build-environment@v1
+
+      - name: Restore and compile the SMAPI DLL
+        run: |
+          dotnet restore src/BentleyMoreDrinks.csproj
+          dotnet build src/BentleyMoreDrinks.csproj -c Release --no-restore
+
+      - name: Verify automatic diagnostics hooks
+        run: |
+          grep -q 'Constants.LogDir' src/ModEntry.cs
+          grep -q 'SMAPI-latest.txt' src/ModEntry.cs
+          grep -q 'UpdateTicked' src/ModEntry.cs
+          grep -q 'diagnostics.log' src/ModEntry.cs
+          grep -q 'UnhandledException' src/ModEntry.cs
+          grep -q 'UnobservedTaskException' src/ModEntry.cs
+
+      - name: Install Pillow and generate Content Patcher content
+        run: |
+          python -m pip install --upgrade pip pillow
+          python tools/build_pack.py
+
+      - name: Assemble one combined mod folder
+        run: |
+          mkdir -p release/BentleyPlayz_MoreDrinks/Code
+          cp Code/manifest.json release/BentleyPlayz_MoreDrinks/Code/manifest.json
+          cp src/bin/Release/net6.0/BentleyPlayz.MoreDrinks.dll release/BentleyPlayz_MoreDrinks/Code/
+          cp -r dist/BentleyPlayz_MoreDrinks/Content release/BentleyPlayz_MoreDrinks/Content
+          test -f release/BentleyPlayz_MoreDrinks/Code/manifest.json
+          test -f release/BentleyPlayz_MoreDrinks/Code/BentleyPlayz.MoreDrinks.dll
+          test -f release/BentleyPlayz_MoreDrinks/Content/manifest.json
+          test -f release/BentleyPlayz_MoreDrinks/Content/content.json
+          test -f release/BentleyPlayz_MoreDrinks/Content/assets/Drinks.png
+          test -f release/BentleyPlayz_MoreDrinks/Content/assets/Kiosk.png
+          test -f release/BentleyPlayz_MoreDrinks/Content/assets/kiosk-overlay.tmx
+          test -f release/BentleyPlayz_MoreDrinks/Content/Saloon_Collision_Grid.md
+          DLL_COUNT=$(find release/BentleyPlayz_MoreDrinks -name '*.dll' | wc -l)
+          test "$DLL_COUNT" -eq 1
+          python - <<'PY'
+          import json
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          from PIL import Image
+          root = Path("release/BentleyPlayz_MoreDrinks")
+          for p in root.rglob("*.json"):
+              json.loads(p.read_text(encoding="utf-8"))
+          cp = json.loads((root/"Content/content.json").read_text(encoding="utf-8"))
+          objs = next(c["Entries"] for c in cp["Changes"] if c["Target"] == "Data/Objects")
+          buffs = next(c["Entries"] for c in cp["Changes"] if c["Target"] == "Data/Buffs")
+          shop = next(c["Entries"]["BentleyPlayz_MoreDrinks"]["Items"] for c in cp["Changes"] if c["Target"] == "Data/Shops")
+          events = next(c["Entries"] for c in cp["Changes"] if c["Target"] == "Data/Events/Saloon")
+          assert len(objs) == len(buffs) == len(shop) == 100
+          assert all(v["IsDrink"] and v["Edibility"] > 0 for v in objs.values())
+          assert all(v["Buffs"][0]["BuffId"] in buffs for v in objs.values())
+          assert len({tuple(sorted(v["Effects"].items())) for v in buffs.values()}) == 100
+          assert all("AvailableStock" not in v for v in shop)
+          assert any(k.startswith("BentleyPlayz_MoreDrinks_GusIntro/") for k in events)
+          event = next(v for k, v in events.items() if k.startswith("BentleyPlayz_MoreDrinks_GusIntro/"))
+          assert "farmer 14 21" in event and "Gus 18 18" in event
+          station = root/"Content/assets/Kiosk.png"
+          assert Image.open(station).size == (32, 16)
+          overlay = ET.parse(root/"Content/assets/kiosk-overlay.tmx").getroot()
+          assert overlay.attrib["width"] == "2" and overlay.attrib["height"] == "1"
+          layers = {layer.attrib["name"]: layer for layer in overlay.findall("layer")}
+          buildings = layers["Buildings"]
+          assert buildings.attrib["width"] == "2" and buildings.attrib["height"] == "1"
+          assert buildings.find("data").text.strip() == "1,2"
+          assert "2x1" in (root/"Content/Saloon_Collision_Grid.md").read_text()
+          print("Validated: 100 drinks, 100 buffs, unlimited stock, safe event staging, and an exact 2x1 solid station.")
+          PY
+      - name: Upload installable mod folder as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BentleyPlayz_MoreDrinks
+          path: release/BentleyPlayz_MoreDrinks/
+          if-no-files-found: error
+          include-hidden-files: true
