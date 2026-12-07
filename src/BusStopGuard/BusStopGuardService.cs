@@ -35,9 +35,6 @@ internal sealed class BusStopGuardService
     private bool clearedThisVisit;
     private int lastClearDay = -1;
     private bool forceClear;
-    private int attemptDay = -1;
-    private int attemptsToday;
-    private bool warnedCap;
 
     private BusStopGuardConfig Config => this.context.Config.BusStopGuard;
 
@@ -75,9 +72,6 @@ internal sealed class BusStopGuardService
     {
         if (!this.Active)
             return;
-
-        this.attemptsToday = 0;
-        this.warnedCap = false;
 
         if (Game1.year > 1 && Game1.season == Season.Spring && Game1.dayOfMonth == 1)
             this.context.Monitor.Log("New in-game year detected: will verify the Bus Stop relocation.", LogLevel.Info);
@@ -128,9 +122,6 @@ internal sealed class BusStopGuardService
         this.clearedThisVisit = false;
         this.lastClearDay = -1;
         this.forceClear = false;
-        this.attemptDay = -1;
-        this.attemptsToday = 0;
-        this.warnedCap = false;
     }
 
     private bool InBusStop()
