@@ -151,17 +151,12 @@ jobs:
 
           echo "Package contents are correct."
 
-      # 11. Create the downloadable ZIP
-      - name: Create ZIP
-        shell: bash
-        run: |
-          cd release
-          zip -r BentleysFastFood.zip BentleysFastFood
-
-      # 12. Upload the finished artifact
+      # 11. Upload the mod folder directly.
+      #    GitHub Actions creates the downloadable artifact ZIP automatically;
+      #    uploading a prebuilt ZIP here would produce a ZIP inside another ZIP.
       - name: Upload build artifact
         uses: actions/upload-artifact@v6
         with:
           name: BentleysFastFood
-          path: release/BentleysFastFood.zip
+          path: release/BentleysFastFood/
           if-no-files-found: error
