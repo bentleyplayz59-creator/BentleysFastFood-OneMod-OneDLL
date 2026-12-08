@@ -1,10 +1,11 @@
-## 3.17.2 source corrections (static review; Android runtime test still required)
-- Farm-placement assets and the building definition are available only while placement mode is enabled or a farm restaurant already exists; the existing building definition is retained for save compatibility.
-- Bentley and the Restaurant Robot have separate conditional schedules for Bus Stop mode, farm mode before construction, and farm mode after construction. Farm-mode schedules target the constructed building interior through the FarmRestaurantLocation token.
-- Bus Stop front-door tiles and all four staff-door tiles explicitly set Passable=F; only the lower staff-door tiles retain the Warp action.
-- Arcade actions are assigned only to the two cabinet tiles identified in the current restaurant TMX: (28,4) and (30,4).
-- Counter taps from across the room remain intentional and supported.
-- Not yet verified in-game: NPC pathfinding between the bedroom and a placed farm building, door collision on Android, remote counter taps, and arcade launch.
+## 3.17.4 source corrections (static review; Android runtime test still required)
+- Farm-building texture, interior map, and Data/Buildings entry are loaded consistently; BuildCondition still controls whether the player can build it. This avoids loading a saved building before its interior map and building data are available.
+- The duplicate Bus Stop door patch that targeted missing tiles in Farm Placement Mode was removed. The actual Bus Stop restaurant patch creates the door tiles and sets Passable=F.
+- The staff bedroom door tiles remain solid, and door interaction is limited to adjacent tiles.
+- Ordering counter, Dessert Corner, and restaurant kiosk menus now require the player to be adjacent to the target.
+- Junimo Kart's action is assigned to the actual cabinet tile (29,4) in the Buildings layer.
+- Bentley's farm-mode schedule uses the constructed building's interior name; runtime position and schedule still need in-game confirmation.
+- Not yet verified in-game: building entry/exit on Android, door collision, NPC pathfinding and schedule after construction, nearby-only menus, and Junimo Kart launch.
 
 # Test report - 3.13.3 (NOT tested in game) + 3.13.2 (NOT tested in game) + 3.11.2 (tested in game)
 
