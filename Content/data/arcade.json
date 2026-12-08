@@ -1,23 +1,13 @@
 {
   "Changes": [
     {
-      "LogName": "Arcade cabinets: apply vanilla actions to the two actual cabinet tiles only",
+      "LogName": "Junimo Kart cabinet: use the actual Buildings tile at (29,4)",
       "Action": "EditMap",
       "Target": "Maps/{{ModId}}_FastFoodInterior",
       "MapTiles": [
         {
           "Position": {
-            "X": 28,
-            "Y": 4
-          },
-          "Layer": "Buildings",
-          "SetProperties": {
-            "Action": "Arcade_Prairie"
-          }
-        },
-        {
-          "Position": {
-            "X": 30,
+            "X": 29,
             "Y": 4
           },
           "Layer": "Buildings",
