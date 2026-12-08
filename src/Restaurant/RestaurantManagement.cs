@@ -43,7 +43,9 @@ internal sealed partial class ModEntry
         api.RegisterToken(this.ModManifest, "FarmRestaurantLocation", () =>
         {
             Building? building = this.GetFarmRestaurantBuilding();
-            string? name = building?.indoors.Value?.NameOrUniqueName;
+            string? name = building?.GetIndoorsName();
+            if (string.IsNullOrWhiteSpace(name))
+                name = building?.indoors.Value?.NameOrUniqueName;
             return string.IsNullOrWhiteSpace(name) ? null : new[] { name };
         });
     }
