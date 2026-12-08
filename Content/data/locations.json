@@ -200,37 +200,6 @@
       }
     },
     {
-      "LogName": "3.17.1: force the Bus Stop entrance tiles to remain solid",
-      "Action": "EditMap",
-      "Target": "Maps/BusStop",
-      "MapTiles": [
-        {
-          "Position": {
-            "X": 33,
-            "Y": 15
-          },
-          "Layer": "Buildings",
-          "SetProperties": {
-            "Passable": "F"
-          }
-        },
-        {
-          "Position": {
-            "X": 34,
-            "Y": 15
-          },
-          "Layer": "Buildings",
-          "SetProperties": {
-            "Passable": "F"
-          }
-        }
-      ],
-      "When": {
-        "BentleyPlayz.FastFoodUsefulStuff.Smapi/FarmPlacementMode": "false"
-      },
-      "Update": "OnLocationChange, OnTimeChange"
-    },
-    {
       "LogName": "3.17.1: force the staff bedroom door leaves solid; only the lower door tiles are interactive",
       "Action": "EditMap",
       "Target": "Maps/{{ModId}}_FastFoodInterior",
