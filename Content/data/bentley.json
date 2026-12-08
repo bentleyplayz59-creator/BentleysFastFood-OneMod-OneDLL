@@ -262,9 +262,9 @@
       "Action": "EditData",
       "Target": "Characters/schedules/{{ModId}}_Bentley",
       "Entries": {
-        "spring": "0610 {{FarmRestaurantLocation}} 16 4 2/1800 Saloon 24 17 2 {{ModId}}_Bentley_Smoke/2100 {{ModId}}_BentleysBedroom 10 5 2",
-        "default": "0610 {{FarmRestaurantLocation}} 16 4 2/1800 Saloon 24 17 2 {{ModId}}_Bentley_Smoke/2100 {{ModId}}_BentleysBedroom 10 5 2",
-        "rain": "0610 {{FarmRestaurantLocation}} 16 4 2/1800 Saloon 24 17 2 {{ModId}}_Bentley_Smoke/2100 {{ModId}}_BentleysBedroom 10 5 2"
+        "spring": "0610 {{BentleyPlayz.FastFoodUsefulStuff.Smapi/FarmRestaurantLocation}} 16 4 2/1800 Saloon 24 17 2 {{ModId}}_Bentley_Smoke/2100 {{ModId}}_BentleysBedroom 10 5 2",
+        "default": "0610 {{BentleyPlayz.FastFoodUsefulStuff.Smapi/FarmRestaurantLocation}} 16 4 2/1800 Saloon 24 17 2 {{ModId}}_Bentley_Smoke/2100 {{ModId}}_BentleysBedroom 10 5 2",
+        "rain": "0610 {{BentleyPlayz.FastFoodUsefulStuff.Smapi/FarmRestaurantLocation}} 16 4 2/1800 Saloon 24 17 2 {{ModId}}_Bentley_Smoke/2100 {{ModId}}_BentleysBedroom 10 5 2"
       },
       "When": {
         "BentleyPlayz.FastFoodUsefulStuff.Smapi/FarmPlacementMode": "true",
