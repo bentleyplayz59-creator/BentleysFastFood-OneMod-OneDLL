@@ -26,7 +26,7 @@ internal sealed partial class ModEntry
     private bool farmPlacementMode, refreshRestaurantPatches;
     private bool? lastFarmRestaurantBuilt;
     private NPC? cachedBentley;
-    private RestaurantAccessMenu? pendingMenu;
+    private IClickableMenu? pendingMenu;
     private string pendingReturnLocation = "";
     private int pendingReturnX, pendingReturnY;
     private readonly HashSet<OptionsPage> optionPages = new();
@@ -90,7 +90,7 @@ internal sealed partial class ModEntry
                 this.RefreshRestaurantSchedules();
             }
         }
-        if (Game1.activeClickableMenu is GameMenu gm && gm.GetCurrentPage() is OptionsPage page && this.optionPages.Add(page))
+        if (!this.betterGameMenuTabRegistered && Game1.activeClickableMenu is GameMenu gm && gm.GetCurrentPage() is OptionsPage page && this.optionPages.Add(page))
             page.options.Add(new OptionsButton("Bentley's Fast Food Settings", () => Game1.activeClickableMenu = new RestaurantAccessMenu(this)));
     }
 
@@ -136,7 +136,7 @@ internal sealed partial class ModEntry
         }
     }
 
-    internal void OpenRestaurantBuilding(RestaurantAccessMenu parent)
+    internal void OpenRestaurantBuilding(IClickableMenu parent)
     {
         if (!Context.IsWorldReady || !this.FarmPlacementMode || this.RestaurantExists())
         { Game1.addHUDMessage(new HUDMessage("Enable Farm Placement Mode and make sure no restaurant building already exists.", 3)); Game1.playSound("cancel"); return; }
@@ -160,7 +160,7 @@ internal sealed partial class ModEntry
         Game1.activeClickableMenu=menu;
     }
 
-    internal void OpenRestaurantMove(RestaurantAccessMenu parent)
+    internal void OpenRestaurantMove(IClickableMenu parent)
     {
         Building? b=Context.IsWorldReady?Game1.getFarm().buildings.FirstOrDefault(p=>p.buildingType.Value==RestaurantBuildingId):null;
         if(!this.FarmPlacementMode||b is null||b.daysOfConstructionLeft.Value>0||b.daysUntilUpgrade.Value>0)
@@ -172,7 +172,7 @@ internal sealed partial class ModEntry
         Game1.activeClickableMenu=menu; Game1.globalFadeToBlack(menu.setUpForBuildingPlacement); Game1.playSound("smallSelect");
     }
 
-    internal void OpenRestaurantDelete(RestaurantAccessMenu parent)
+    internal void OpenRestaurantDelete(IClickableMenu parent)
     {
         Building? b=Context.IsWorldReady?Game1.getFarm().buildings.FirstOrDefault(p=>p.buildingType.Value==RestaurantBuildingId):null;
         if(!this.FarmPlacementMode||b is null||b.daysOfConstructionLeft.Value>0||b.daysUntilUpgrade.Value>0)
@@ -187,11 +187,11 @@ internal sealed partial class ModEntry
         Game1.addHUDMessage(new HUDMessage("Use Robin's construction menu to demolish Bentley's Fast Food. This mod will not delete it directly.",2));
     }
 
-    internal void BeginRestaurantPlacement(CarpenterMenu menu,RestaurantAccessMenu parent,string loc,int x,int y)
+    internal void BeginRestaurantPlacement(CarpenterMenu menu,IClickableMenu parent,string loc,int x,int y)
     {this.pendingMenu=parent;this.pendingReturnLocation=loc;this.pendingReturnX=x;this.pendingReturnY=y;menu.exitFunction=this.RestoreAfterRestaurantPlacement;}
     private void RestoreAfterRestaurantPlacement()
     {
-        string loc=this.pendingReturnLocation; RestaurantAccessMenu? parent=this.pendingMenu; this.pendingMenu=null; this.pendingReturnLocation="";
+        string loc=this.pendingReturnLocation; IClickableMenu? parent=this.pendingMenu; this.pendingMenu=null; this.pendingReturnLocation="";
         if(!string.IsNullOrEmpty(loc))Game1.warpFarmer(loc,this.pendingReturnX,this.pendingReturnY,false);
         Game1.displayHUD=true;Game1.player.viewingLocation.Value=null;Game1.viewportFreeze=false;Game1.displayFarmer=true;
         Game1.player.forceCanMove();Game1.globalFadeToClear();Game1.activeClickableMenu=parent;

@@ -129,6 +129,7 @@ internal sealed partial class ModEntry : Mod
     {
         DevLog.Say("GameLaunched event fired");
         this.RegisterRestaurantToken();
+        this.RegisterBetterGameMenuIntegration();
 
         bool packLoaded = this.Helper.ModRegistry.IsLoaded(ModContext.ContentPackId);
         DevLog.Say("Content Patcher pack BentleyPlayz.FastFoodUsefulStuff loaded = ", packLoaded);
