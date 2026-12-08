@@ -57,8 +57,8 @@ internal sealed class CounterMenuService
         // to be next to the actual counter tile before opening either menu.
         // A mouse/touch tap is an explicit target. Do not fall back to the tile the farmer is facing:
         // on mobile, that made taps anywhere nearby reopen the dessert kiosk while walking away.
-        bool useFacingTile = e.Button.IsActionButton();
-        Point? counterTarget = FindReachableTarget(Game1.player, facing, grab, cursor, IsCounterTile, useFacingTile);
+        bool isDirectTap = e.Button == SButton.MouseLeft;
+        Point? counterTarget = FindReachableTarget(Game1.player, facing, grab, cursor, IsCounterTile, useFacingTile: !isDirectTap, useGrabTile: !isDirectTap);
         if (!counterTarget.HasValue)
             return;
 
@@ -74,11 +74,11 @@ internal sealed class CounterMenuService
 
     private static bool IsCounterTile(Point tile) => tile.Y == 5 && tile.X >= 14 && tile.X <= 18;
 
-    private static Point? FindReachableTarget(Farmer player, Point facing, Point grab, Point cursor, Func<Point, bool> matches, bool useFacingTile)
+    private static Point? FindReachableTarget(Farmer player, Point facing, Point grab, Point cursor, Func<Point, bool> matches, bool useFacingTile, bool useGrabTile)
     {
         if (useFacingTile && matches(facing) && IsWithinReach(player, facing))
             return facing;
-        if (matches(grab) && IsWithinReach(player, grab))
+        if (useGrabTile && matches(grab) && IsWithinReach(player, grab))
             return grab;
         if (matches(cursor) && IsWithinReach(player, cursor))
             return cursor;

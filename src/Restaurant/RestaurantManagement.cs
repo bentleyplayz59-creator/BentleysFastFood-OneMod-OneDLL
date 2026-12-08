@@ -212,6 +212,54 @@ internal sealed partial class ModEntry
         robot?.TryLoadSchedule();
         bentley?.checkSchedule(Game1.timeOfDay);
         robot?.checkSchedule(Game1.timeOfDay);
+        this.MoveStaffOutOfInactiveFarmRestaurant();
+    }
+
+    /// <summary>
+    /// A mode change can leave an NPC physically inside the farm restaurant even after its
+    /// Content Patcher schedule has changed. Only correct NPCs still stuck in that interior;
+    /// otherwise their normal schedules, festivals, and events remain authoritative.
+    /// </summary>
+    private void MoveStaffOutOfInactiveFarmRestaurant()
+    {
+        if (this.farmPlacementMode || !Context.IsWorldReady || Game1.eventUp || Game1.isFestival())
+            return;
+
+        GameLocation? farmInterior = this.GetFarmRestaurantBuilding()?.indoors.Value;
+        if (farmInterior is null)
+            return;
+
+        GameLocation? restaurant = Game1.getLocationFromName(ModContext.RestaurantLocation);
+        GameLocation? saloon = Game1.getLocationFromName("Saloon");
+        GameLocation? bedroom = Game1.getLocationFromName(ModContext.BedroomLocation);
+        int time = Game1.timeOfDay;
+
+        NPC? bentley = Utility.fuzzyCharacterSearch("Bentley");
+        if (bentley?.currentLocation?.NameOrUniqueName == farmInterior.NameOrUniqueName)
+        {
+            GameLocation? destination = time >= 2100 || time < 610 ? bedroom : time >= 1800 ? saloon : restaurant;
+            Vector2 tile = time >= 2100 || time < 610 ? new Vector2(10, 5) : time >= 1800 ? new Vector2(24, 17) : new Vector2(16, 4);
+            MoveNpcTo(bentley, destination, tile);
+        }
+
+        NPC? robot = Utility.fuzzyCharacterSearch("RestaurantRobot");
+        if (robot?.currentLocation?.NameOrUniqueName == farmInterior.NameOrUniqueName)
+        {
+            GameLocation? destination = time >= 1800 ? restaurant : bedroom;
+            Vector2 tile = time >= 1800 ? new Vector2(15, 4) : new Vector2(2, 9);
+            MoveNpcTo(robot, destination, tile);
+        }
+    }
+
+    private static void MoveNpcTo(NPC npc, GameLocation? destination, Vector2 tile)
+    {
+        if (destination is null)
+            return;
+        npc.controller = null;
+        npc.temporaryController = null;
+        npc.Halt();
+        Game1.warpCharacter(npc, destination, tile);
+        npc.faceDirection(2);
     }
     private void ReconcileBentley()
     {

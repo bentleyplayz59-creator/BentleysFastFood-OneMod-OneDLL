@@ -60,7 +60,10 @@ internal sealed class FarmRestaurantFixes
 
         GameLocation location = Game1.currentLocation;
 
-        foreach (Vector2 t in new[] { e.Cursor.Tile, e.Cursor.GrabTile, e.Cursor.Tile + new Vector2(0, 1) })
+        Vector2[] kioskTargets = e.Button == SButton.MouseLeft
+            ? new[] { e.Cursor.Tile }
+            : new[] { e.Cursor.Tile, e.Cursor.GrabTile, e.Cursor.Tile + new Vector2(0, 1) };
+        foreach (Vector2 t in kioskTargets)
         {
             if (location.Objects.TryGetValue(t, out StardewValley.Object? obj) && obj?.QualifiedItemId == KioskService.KioskQualifiedId)
             {
@@ -82,7 +85,8 @@ internal sealed class FarmRestaurantFixes
 
         // Right-hand leaf of the front door (the game itself only handles the left one).
         Point rightLeaf = new(building.tileX.Value + 4, building.tileY.Value + 6);
-        if (location is Farm && (tile == rightLeaf || grab == rightLeaf) && Near(rightLeaf, 1.5f) && indoors.warps.Count > 0)
+        bool allowGrabTile = e.Button != SButton.MouseLeft;
+        if (location is Farm && (tile == rightLeaf || (allowGrabTile && grab == rightLeaf)) && Near(rightLeaf, 1.5f) && indoors.warps.Count > 0)
         {
             this.helper.Input.Suppress(e.Button);
             Warp exit = indoors.warps[0];
@@ -93,7 +97,7 @@ internal sealed class FarmRestaurantFixes
         // Staff door inside the farm building.
         if (location.NameOrUniqueName != indoors.NameOrUniqueName)
             return;
-        foreach (Point p in new[] { tile, grab })
+        foreach (Point p in (allowGrabTile ? new[] { tile, grab } : new[] { tile }))
         {
             if ((p.X == 22 || p.X == 23) && (p.Y == 2 || p.Y == 3) && Near(new Point(p.X, 3), 1.5f))
             {
