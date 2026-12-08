@@ -20,6 +20,7 @@ internal sealed class CounterMenuService
     private const string AnswerBreakfast = "breakfast";
     private const string AnswerSeasonal = "seasonal";
     private const string AnswerCancel = "Esc";
+    private const float MaxInteractionDistance = 1.5f;
 
     private readonly ModContext context;
     private int lastOpenTick = -1000;
@@ -52,19 +53,22 @@ internal sealed class CounterMenuService
         Point grab = e.Cursor.GrabTile.ToPoint();
         Point cursor = e.Cursor.Tile.ToPoint();
 
-        // Dessert Corner counter: open its shop directly. The counter is three tiles wide at (2-4,4),
-        // with the player standing on the mat below it. This handles Android touch input consistently.
-        if (IsDessertCounterTile(facing) || IsDessertCounterTile(grab) || IsDessertCounterTile(cursor))
+        // Touch input can report a cursor tile anywhere on the screen, so require the player
+        // to be next to the actual counter tile before opening either menu.
+        Point? dessertTarget = FindReachableTarget(Game1.player, facing, grab, cursor, IsDessertCounterTile);
+        if (dessertTarget.HasValue)
         {
             this.context.Helper.Input.Suppress(e.Button);
             this.OpenShop("BentleyPlayz.FastFoodUsefulStuff_DessertKiosk");
             return;
         }
 
-        if (!IsCounterTile(facing) && !IsCounterTile(grab) && !IsCounterTile(cursor))
+        Point? counterTarget = FindReachableTarget(Game1.player, facing, grab, cursor, IsCounterTile);
+        if (!counterTarget.HasValue)
             return;
+
         this.context.Helper.Input.Suppress(e.Button);
-        this.OpenCounterMenu(Game1.player, facing);
+        this.OpenCounterMenu(Game1.player, counterTarget.Value);
     }
 
     private static bool IsRestaurantInterior(GameLocation location)
@@ -77,9 +81,25 @@ internal sealed class CounterMenuService
 
     private static bool IsDessertCounterTile(Point tile) => tile.Y == 4 && tile.X >= 2 && tile.X <= 4;
 
+    private static Point? FindReachableTarget(Farmer player, Point facing, Point grab, Point cursor, Func<Point, bool> matches)
+    {
+        if (matches(facing) && IsWithinReach(player, facing))
+            return facing;
+        if (matches(grab) && IsWithinReach(player, grab))
+            return grab;
+        if (matches(cursor) && IsWithinReach(player, cursor))
+            return cursor;
+        return null;
+    }
+
+    private static bool IsWithinReach(Farmer player, Point tile)
+    {
+        return Vector2.Distance(player.Tile, new Vector2(tile.X, tile.Y)) <= MaxInteractionDistance;
+    }
+
     private bool HandleCounterAction(GameLocation location, string[] args, Farmer who, Point tile)
     {
-        if (!ReferenceEquals(who, Game1.player))
+        if (!ReferenceEquals(who, Game1.player) || !IsCounterTile(tile) || !IsWithinReach(who, tile))
             return false;
         this.OpenCounterMenu(who, tile);
         return true;
@@ -87,6 +107,8 @@ internal sealed class CounterMenuService
 
     private void OpenCounterMenu(Farmer who, Point tile)
     {
+        if (!IsCounterTile(tile) || !IsWithinReach(who, tile))
+            return;
         if (Game1.ticks - this.lastOpenTick < 15)
             return;
         this.lastOpenTick = Game1.ticks;
