@@ -1,20 +1,12 @@
 {
   "Changes": [
     {
-      "LogName": "Junimo Kart cabinet: use the actual Buildings tile at (29,4)",
+      "LogName": "Arcade cabinets: Journey of the Prairie King (27,4) and Junimo Kart (29,4), both restaurant interiors",
       "Action": "EditMap",
-      "Target": "Maps/{{ModId}}_FastFoodInterior",
+      "Target": "Maps/{{ModId}}_FastFoodInterior, Maps/{{ModId}}_FastFoodBuildingInterior",
       "MapTiles": [
-        {
-          "Position": {
-            "X": 29,
-            "Y": 4
-          },
-          "Layer": "Buildings",
-          "SetProperties": {
-            "Action": "Arcade_Minecart"
-          }
-        }
+        { "Position": { "X": 27, "Y": 4 }, "Layer": "Buildings", "SetProperties": { "Action": "Arcade_Prairie" } },
+        { "Position": { "X": 29, "Y": 4 }, "Layer": "Buildings", "SetProperties": { "Action": "Arcade_Minecart" } }
       ]
     }
   ]
