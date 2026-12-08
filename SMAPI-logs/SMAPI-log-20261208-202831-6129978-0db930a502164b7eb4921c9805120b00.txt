@@ -1,0 +1,609 @@
+[15:25:45 INFO  SMAPI] SMAPI v4.3.2.5 - 1775226918 with Stardew Valley 1.6.15.3 build 26177 on Android Unix 37.0.0.0
+[15:25:45 INFO  SMAPI] Launcher v42.1.0 - 1791588623
+[15:25:45 INFO  SMAPI] Mods go here: /storage/emulated/0/Android/data/abc.smapi.gameloader/files/Mods
+[15:25:45 TRACE SMAPI] Log started at 2026-12-08T20:25:45 UTC
+[15:25:45 TRACE SMAPI] Starting saves backup...
+[15:25:45 TRACE SMAPI] Already backed up today.
+[15:25:45 TRACE SMAPI] On ApplyHarmonyPatchAll()..
+[15:25:46 TRACE SMAPI] Done harmony.PatchAll()
+[15:25:46 TRACE SMAPI] MobileFarmChooserPatcher patched
+[15:25:46 INFO  SMAPI] You enabled developer mode, so the console will be much more verbose. You can disable it by installing the non-developer version of SMAPI.
+[15:25:46 DEBUG SMAPI] Waiting for game to launch...
+[15:25:47 TRACE game] Instance_Initialize() finished, elapsed = '00:00:00.4591495'
+[15:25:48 TRACE game] Instance_LoadContent() finished, elapsed = '00:00:01.0395170'
+[15:25:48 DEBUG SMAPI] Loading mod metadata...
+[15:25:49 DEBUG SMAPI] Loading mods...
+[15:25:50 TRACE SMAPI]    Debug Mode (from Mods/Mods/DebugMode/DebugMode.dll, ID: Pathoschild.DebugMode, assembly version: 1.17.4)...
+[15:25:51 TRACE SMAPI]       Rewrote DebugMode.dll to fix Game1.get_locations method...
+[15:25:51 TRACE SMAPI]       Rewrote DebugMode.dll to fix IClickableMenu.drawTextureBox (added missing optional parameters)...
+[15:25:52 TRACE SMAPI]    Tractor Mod (from Mods/Mods/TractorMod/TractorMod.dll, ID: Pathoschild.TractorMod, assembly version: 4.24.3)...
+[15:25:52 TRACE SMAPI]       Rewrote TractorMod.dll to fix Game1.get_locations method...
+[15:25:52 TRACE SMAPI]       Rewrote TractorMod.dll to fix IClickableMenu.drawTextureBox (added missing optional parameters)...
+[15:25:52 TRACE SMAPI]       Rewrote TractorMod.dll to fix Replace Method: System.Void StardewValley.ICue::set_Volume(System.Single)...
+[15:25:53 TRACE SMAPI]    Tractor Smash (from Mods/Mods/TractorSmash/TractorSmash.dll, ID: BentleyPlayz.TractorSmash, assembly version: 1.0.0)...
+[15:25:53 TRACE SMAPI]    Noclip Mode (from Mods/Mods/NoclipMode/NoclipMode.dll, ID: Pathoschild.NoclipMode, assembly version: 1.3.20)...
+[15:25:53 TRACE SMAPI]       Rewrote NoclipMode.dll to fix Game1.get_locations method...
+[15:25:53 TRACE SMAPI]       Rewrote NoclipMode.dll to fix IClickableMenu.drawTextureBox (added missing optional parameters)...
+[15:25:53 TRACE SMAPI]    CJB Item Spawner (from Mods/Mods/CJBItemSpawner/CJBItemSpawner.dll, ID: CJBok.ItemSpawner, assembly version: 2.5.1)...
+[15:25:53 TRACE SMAPI]       Rewrote CJBItemSpawner.dll to fix Game1.get_locations method, ItemGrabMenu..ctor constructor, MenuWithInventory.get_heldItem method, MenuWithInventory.set_heldItem method...
+[15:25:53 TRACE SMAPI]       Rewrote CJBItemSpawner.dll to fix IClickableMenu.drawTextureBox (added missing optional parameters), TextBox..ctor (added missing optional parameters), Utility.getTrashReclamationPrice (added missing optional parameters)...
+[15:25:53 TRACE SMAPI]    Content Patcher (from Mods/Mods/ContentPatcher/ContentPatcher.dll, ID: Pathoschild.ContentPatcher, assembly version: 2.9.1)...
+[15:25:55 TRACE SMAPI]       Rewrote ContentPatcher.dll to fix Game1.get_locations method...
+[15:25:55 TRACE SMAPI]       Rewrote ContentPatcher.dll to fix IClickableMenu.drawTextureBox (added missing optional parameters)...
+[15:25:55 TRACE SMAPI]       Rewrote ContentPatcher.dll to fix Replace Method: !!0 Force.DeepCloner.DeepClonerExtensions::DeepClone<T>(!!0), Replace Method: System.Void Microsoft.Xna.Framework.Graphics.Texture2D::GetData<Microsoft.Xna.Framework.Color>(!!0[])...
+[15:25:55 TRACE SMAPI]    Console Commands (from Mods/Mods/ConsoleCommands/ConsoleCommands.dll, ID: SMAPI.ConsoleCommands, assembly version: 4.2.1)...
+[15:25:55 TRACE SMAPI]       Rewrote ConsoleCommands.dll to fix Game1.get_locations method, StardewValley.Game1/BundleType type...
+[15:25:55 TRACE SMAPI]    CJB Cheats Menu (from Mods/Mods/CJBCheatsMenu/CJBCheatsMenu.dll, ID: CJBok.CheatsMenu, assembly version: 1.42.0)...
+[15:25:55 TRACE SMAPI]       Rewrote CJBCheatsMenu.dll to fix Game1.get_locations method...
+[15:25:55 TRACE SMAPI]       Rewrote CJBCheatsMenu.dll to fix IClickableMenu.drawHoverText (added missing optional parameters), IClickableMenu.drawTextureBox (added missing optional parameters)...
+[15:25:55 TRACE SMAPI]       Rewrote CJBCheatsMenu.dll to fix Replace Method: System.Void StardewValley.Menus.OptionsElement::draw(Microsoft.Xna.Framework.Graphics.SpriteBatch,System.Int32,System.Int32,StardewValley.Menus.IClickableMenu)...
+[15:25:55 TRACE SMAPI]    Shed Expanded (from Mods/ShedExpanded/BentleyPlayz.ShedExpanded.dll, ID: BentleyPlayz.ShedExpanded, assembly version: 0.2.3)...
+[15:25:55 TRACE SMAPI]       Rewrote BentleyPlayz.ShedExpanded.dll to fix Replace Method: System.Void Microsoft.Xna.Framework.Graphics.Texture2D::GetData<Microsoft.Xna.Framework.Color>(!!0[])...
+[15:25:55 TRACE SMAPI]    Bentley's Fast Food (code part) (from Mods/BentleysFastFood/Code/BentleyPlayz.FastFoodUsefulStuff.Smapi.dll, ID: BentleyPlayz.FastFoodUsefulStuff.Smapi, assembly version: 3.17.0)...
+[15:25:56 TRACE SMAPI]       Rewrote BentleyPlayz.FastFoodUsefulStuff.Smapi.dll to fix OptionsPage.options field...
+[15:25:56 TRACE SMAPI]       Rewrote BentleyPlayz.FastFoodUsefulStuff.Smapi.dll to fix Game1.parseText (added missing optional parameters), IClickableMenu.drawTextureBox (added missing optional parameters), OptionsButton..ctor (added missing optional parameters)...
+[15:25:56 TRACE SMAPI]    Bentley's Fast Food (from Mods/BentleysFastFood/Content, ID: BentleyPlayz.FastFoodUsefulStuff) [content pack]...
+[15:25:56 TRACE SMAPI]    Virtual Keyboard (from Mods/VirtualKeyboard/VirtualKeyboard.dll, ID: NRTnarathip.VirtualKeyboard, assembly version: 2.1.1)...
+[15:25:56 TRACE SMAPI]       Rewrote VirtualKeyboard.dll for OS...
+[15:25:56 TRACE SMAPI]       Rewrote VirtualKeyboard.dll to fix Microsoft.Xna.Framework.Input.KeyboardInput type...
+[15:25:56 TRACE SMAPI]       Detected game patcher in assembly VirtualKeyboard.dll.
+[15:25:56 TRACE SMAPI]       Detected direct console access (System.Console type) in assembly VirtualKeyboard.dll.
+[15:25:56 TRACE SMAPI]    Building Menu Anywhere (from Mods/BuildingMenuAnywhere/BuildingMenuAnywhere.dll, ID: OMEGAlinc.BuildingMenuAnywhere, assembly version: 1.0.0)...
+[15:25:56 TRACE SMAPI]    SMAPI Log Uploader (from Mods/SMAPI-Log-Uploader/SMAPI-Log-Uploader.dll, ID: BentleyPlayz.SMAPI-Log-Uploader, assembly version: 1.0.0)...
+[15:25:56 TRACE SMAPI]       Rewrote SMAPI-Log-Uploader.dll to fix OptionsPage.options field...
+[15:25:56 TRACE SMAPI]       Rewrote SMAPI-Log-Uploader.dll to fix OptionsButton..ctor (added missing optional parameters)...
+[15:25:56 INFO  SMAPI] Loaded 13 mods:
+[15:25:56 INFO  SMAPI]    Bentley's Fast Food (code part) 3.17.5 by Bentley Playz | One DLL for Bentley's Fast Food, including Bus Stop conflict detection, farm placement mode, restaurant management menu, safe building placement and Robin demolition shortcut.
+[15:25:56 INFO  SMAPI]    Building Menu Anywhere 1.0.0 by OMEGAlinc | Allows the player to open the Carpenter's building menu from anywhere with a configurable key.
+[15:25:56 INFO  SMAPI]    CJB Cheats Menu 1.42.0 by CJBok and Pathoschild | Simple in-game cheats menu!
+[15:25:56 INFO  SMAPI]    CJB Item Spawner 2.5.1 by CJBok and Pathoschild | Simple in-game item spawner! & Support for android by NRTnarathip
+[15:25:56 INFO  SMAPI]    Console Commands 4.2.1 by SMAPI | Adds SMAPI console commands that let you manipulate the game.
+[15:25:56 INFO  SMAPI]    Content Patcher 2.9.1 by Pathoschild | Loads content packs which edit game data, images, and maps without changing the game files.
+[15:25:56 INFO  SMAPI]    Debug Mode 1.17.4 by Pathoschild | Enables an overlay which provides debug information and unlocks the game's debug hotkeys.
+[15:25:56 INFO  SMAPI]    Noclip Mode 1.3.20 by Pathoschild | Press a key to enable noclip mode (which lets you walk through anything).
+[15:25:56 INFO  SMAPI]    Shed Expanded 0.2.3 by BentleyPlayz | Adds a two-tier expanded shed progression with larger custom interiors and paintable exteriors.
+[15:25:56 INFO  SMAPI]    SMAPI Log Uploader 1.0.0 by Bentley Playz | Manually upload the latest SMAPI log to a configurable GitHub repository from the in-game Options menu.
+[15:25:56 INFO  SMAPI]    Tractor Mod 4.24.3 by Pathoschild | Lets you buy a tractor to more efficiently work with crops, clear twigs and rocks, etc.
+[15:25:56 INFO  SMAPI]    Tractor Smash 1.0.0 by BentleyPlayz | Companion for Tractor Mod: while riding the tractor, rocks, trees, stumps, twigs, weeds and bushes in range are smashed and crops are watered, with no tools in hand.
+[15:25:56 INFO  SMAPI]    Virtual Keyboard 2.1.1 by NRTnarathip | Virtual Keyboard for android
+
+[15:25:56 INFO  SMAPI] Loaded 1 content packs:
+[15:25:56 INFO  SMAPI]    Bentley's Fast Food 3.17.5 by Bentley Playz | for Content Patcher | Bentley's Fast Food Content Patcher pack with the Bus Stop restaurant, farm-placeable restaurant building, custom interior, items, shops, kiosk and NPC content.
+
+[15:25:56 INFO  SMAPI]    Patched game code
+[15:25:56 INFO  SMAPI]    --------------------------------------------------
+[15:25:56 INFO  SMAPI]       These mods directly change the game code. They're more likely to cause errors or bugs in-game; if
+[15:25:56 INFO  SMAPI]       your game has issues, try removing these first. Otherwise you can ignore this warning.
+
+[15:25:56 INFO  SMAPI]       - Virtual Keyboard
+
+[15:25:56 TRACE SMAPI]    Direct console access
+[15:25:56 TRACE SMAPI]    --------------------------------------------------
+[15:25:56 TRACE SMAPI]       These mods access the SMAPI console window directly. This is more fragile, and their output may not
+[15:25:56 TRACE SMAPI]       be logged by SMAPI.
+
+[15:25:56 TRACE SMAPI]       - Virtual Keyboard
+
+[15:25:56 DEBUG SMAPI]    No update keys
+[15:25:56 DEBUG SMAPI]    --------------------------------------------------
+[15:25:56 DEBUG SMAPI]       These mods have no update keys in their manifest. SMAPI may not notify you about updates for these
+[15:25:56 DEBUG SMAPI]       mods. Consider notifying the mod authors about this problem.
+
+[15:25:56 DEBUG SMAPI]       - Bentley's Fast Food
+[15:25:56 DEBUG SMAPI]       - Bentley's Fast Food (code part)
+[15:25:56 DEBUG SMAPI]       - Shed Expanded
+[15:25:56 DEBUG SMAPI]       - SMAPI Log Uploader
+[15:25:56 DEBUG SMAPI]       - Tractor Smash
+[15:25:56 DEBUG SMAPI]       - Virtual Keyboard
+
+[15:25:56 DEBUG SMAPI] Launching mods...
+[15:25:56 TRACE Tractor Mod] Requested cache invalidation for 'Data/Buildings'.
+[15:25:56 TRACE SMAPI] Invalidated 0 cache entries.
+[15:25:56 TRACE CJB Item Spawner] Started with menu key I.
+[15:25:56 TRACE SMAPI]    Found mod-provided API (ContentPatcher.Framework.ContentPatcherAPI).
+[15:25:57 TRACE CJB Cheats Menu] Started with menu key P.
+[15:25:57 INFO  Shed Expanded] Shed Expanded loaded. Tier 1: 9x5 exterior / 21x15 interior. Tier 2: 10x6 exterior / 25x18 interior.
+[15:25:57 INFO  Bentley's Fast Food (code part)] [DEV] === Bentley's Fast Food loaded (one mod, one DLL). Every mod action is logged with the [DEV] tag. ===
+[15:25:57 INFO  Bentley's Fast Food (code part)] [DEV] mod version = 3.17.5
+[15:25:57 INFO  Bentley's Fast Food (code part)] [DEV] config loaded: WindexDrinkDamage = 10
+[15:25:57 INFO  Bentley's Fast Food (code part)] [DEV] config loaded: WindexSwirlConeDamage = 10
+[15:25:57 INFO  Bentley's Fast Food (code part)] Announcement 3.17.5 loaded (48 blocks).
+[15:25:57 DEBUG Bentley's Fast Food (code part)] Bus Stop guard ready; conflict checks are deferred until the player enters the Bus Stop.
+[15:25:57 INFO  Bentley's Fast Food (code part)] [DEV] Entry finished: event handlers and console commands registered (bentley_announcement, bentley_windex_test, bentley_reload_config)
+[15:25:57 INFO  SMAPI Log Uploader] Loaded. Use the 'Upload SMAPI Log' button on the vanilla Options page.
+[15:25:57 DEBUG SMAPI] Mods loaded and ready!
+[15:25:57 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:25:57 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:25:59 TRACE SMAPI] Starting load cueModificationData...
+[15:25:59 TRACE game] setGameMode( 'titleScreenGameMode (0)' )
+[15:25:59 INFO  SMAPI] Type 'help' for help, or 'help <cmd>' for a command's usage
+[15:25:59 INFO  Shed Expanded] Registered paint data for both shed tiers.
+[15:25:59 TRACE SMAPI] Shed Expanded edited Data/PaintData.
+[15:25:59 INFO  Shed Expanded] Paint-data lookup PASS for 'BentleyPlayz.ShedExpanded': Building/-45 -10/Roof/-20 5/Trim/-25 0
+[15:26:00 INFO  Shed Expanded] Paint-mask lookup PASS for 'BentleyPlayz.ShedExpanded': 144x165; exact markers red=3002, lime=7051, blue=8383.
+[15:26:00 INFO  Shed Expanded] Paint-data lookup PASS for 'BentleyPlayz.ShedExpandedPlus': Building/-45 -10/Roof/-20 5/Trim/-25 0
+[15:26:00 INFO  Shed Expanded] Paint-mask lookup PASS for 'BentleyPlayz.ShedExpandedPlus': 160x183; exact markers red=3663, lime=8686, blue=10442.
+[15:26:00 INFO  Bentley's Fast Food (code part)] [DEV] GameLaunched event fired
+[15:26:00 TRACE Bentley's Fast Food (code part)] Accessed mod-provided API (ContentPatcher.Framework.ContentPatcherAPI) for Content Patcher.
+[15:26:00 INFO  Bentley's Fast Food (code part)] [DEV] Content Patcher pack BentleyPlayz.FastFoodUsefulStuff loaded = true
+[15:26:00 TRACE Content Patcher] Bentley's Fast Food (code part) added 4 custom tokens with prefix 'BentleyPlayz.FastFoodUsefulStuff.Smapi/': FarmPlacementMode, FarmRestaurantAvailable, FarmRestaurantBuilt, FarmRestaurantLocation.
+[15:26:00 TRACE game] Registered trigger action handler 'Pathoschild.ContentPatcher_MigrateIds'.
+[15:26:01 TRACE Content Patcher] Requested cache invalidation for all assets matching a predicate.
+[15:26:01 TRACE SMAPI] Content Patcher edited Data/BigCraftables (for the 'Bentley's Fast Food' content pack).
+[15:26:01 TRACE SMAPI] Content Patcher edited Data/Objects (for the 'Bentley's Fast Food' content pack).
+[15:26:01 TRACE SMAPI] Content Patcher edited Data/Characters (for the 'Bentley's Fast Food' content pack).
+[15:26:01 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:26:01 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:26:01 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:26:01 TRACE SMAPI] Content Patcher edited Data/Locations.
+[15:26:01 TRACE SMAPI] Content Patcher edited Data/Locations (for the 'Bentley's Fast Food' content pack).
+[15:26:01 TRACE SMAPI] Content Patcher edited Data/NPCGiftTastes (for the 'Bentley's Fast Food' content pack).
+[15:26:01 TRACE SMAPI] Content Patcher edited Data/CraftingRecipes (for the 'Bentley's Fast Food' content pack).
+[15:26:01 TRACE SMAPI] Content Patcher edited Data/CookingRecipes (for the 'Bentley's Fast Food' content pack).
+[15:26:01 TRACE SMAPI] Invalidated 8 asset names (Data/BigCraftables, Data/Buildings, Data/Characters, Data/CookingRecipes, Data/CraftingRecipes, Data/Locations, Data/NPCGiftTastes, Data/Objects).
+Propagated 8 core assets (Data/BigCraftables, Data/Buildings, Data/Characters, Data/CookingRecipes, Data/CraftingRecipes, Data/Locations, Data/NPCGiftTastes, Data/Objects).
+[15:26:01 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:26:01 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:26:01 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:26:01 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:26:01 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:26:01 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInterior'.
+[15:26:01 TRACE SMAPI] Invalidated 0 cache entries.
+[15:26:01 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley'.
+[15:26:01 TRACE SMAPI] Invalidated 0 cache entries.
+[15:26:01 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot'.
+[15:26:01 TRACE SMAPI] Invalidated 0 cache entries.
+[15:26:01 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:26:01 TRACE SMAPI] Invalidated 0 cache entries.
+[15:26:09 TRACE game] Loading manifest...
+[15:26:09 TRACE game] EnsureManifestInitialized() finished, elapsed = '00:00:00.0471411'
+[15:26:12 TRACE game] gameMode was 'titleScreenGameMode (0)', set to 'loadingMode (6)'.
+[15:26:12 TRACE SMAPI] Game loader with AndroidSaveLoader currentLoader.MoveNext()
+[15:26:12 TRACE SMAPI] Try StartTask name: 'Load_ReadSave' on Android SModHook
+[15:26:12 TRACE SMAPI] Starting Task On Background id: 'Load_ReadSave'
+[15:26:20 TRACE SMAPI] Completed Task On Background id: Load_ReadSave in 7573.361ms
+[15:26:20 TRACE SMAPI] Try StartTask name: 'Load_LoadForNewGame' on Android SModHook
+[15:26:20 TRACE SMAPI] Starting Task On Background id: 'Load_LoadForNewGame'
+[15:26:21 TRACE SMAPI] Content Patcher edited Maps/BusStop (for the 'Bentley's Fast Food' content pack).
+[15:26:23 TRACE SMAPI] Content Patcher loaded asset 'Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodInterior' (for the 'Bentley's Fast Food' content pack).
+[15:26:23 TRACE SMAPI] Content Patcher edited Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodInterior (for the 'Bentley's Fast Food' content pack).
+[15:26:23 TRACE SMAPI] Content Patcher loaded asset 'Maps/BentleyPlayz.FastFoodUsefulStuff_BentleyBedroom' (for the 'Bentley's Fast Food' content pack).
+[15:26:23 TRACE SMAPI] Content Patcher edited Maps/BentleyPlayz.FastFoodUsefulStuff_BentleyBedroom (for the 'Bentley's Fast Food' content pack).
+[15:26:23 TRACE SMAPI] Completed Task On Background id: Load_LoadForNewGame in 2883.6896ms
+[15:26:23 TRACE SMAPI] Try StartTask name: 'Load_Farmer' on Android SModHook
+[15:26:23 TRACE SMAPI] Starting Task On Background id: 'Load_Farmer'
+[15:26:23 TRACE SMAPI] Completed Task On Background id: Load_Farmer in 0.4976ms
+[15:26:23 TRACE SMAPI] Try StartTask name: 'Load_Locations' on Android SModHook
+[15:26:23 TRACE SMAPI] Starting Task On Background id: 'Load_Locations'
+[15:26:23 TRACE SMAPI] Content Patcher edited Data/ChairTiles (for the 'Bentley's Fast Food' content pack).
+[15:26:23 TRACE SMAPI] Shed Expanded loaded asset 'Maps/BentleyPlayz_ExpandedShed'.
+[15:26:23 TRACE SMAPI] Shed Expanded loaded asset 'Maps/BentleyPlayz_ExpandedShed'.
+[15:26:23 TRACE SMAPI] Shed Expanded loaded asset 'Maps/BentleyPlayz_ExpandedShed'.
+[15:26:23 TRACE SMAPI] Content Patcher loaded asset 'Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInterior' (for the 'Bentley's Fast Food' content pack).
+[15:26:23 TRACE SMAPI] Content Patcher edited Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInterior (for the 'Bentley's Fast Food' content pack).
+[15:26:23 TRACE SMAPI] Content Patcher loaded asset 'Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInterior' (for the 'Bentley's Fast Food' content pack).
+[15:26:23 TRACE SMAPI] Content Patcher edited Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInterior (for the 'Bentley's Fast Food' content pack).
+[15:26:23 TRACE SMAPI] Content Patcher loaded asset 'Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInterior' (for the 'Bentley's Fast Food' content pack).
+[15:26:23 TRACE SMAPI] Content Patcher edited Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInterior (for the 'Bentley's Fast Food' content pack).
+[15:26:24 TRACE SMAPI] Content Patcher loaded asset 'Portraits/BentleyPlayz.FastFoodUsefulStuff_Bentley' (for the 'Bentley's Fast Food' content pack).
+[15:26:24 TRACE SMAPI] Content Patcher loaded asset 'Characters/BentleyPlayz.FastFoodUsefulStuff_Bentley' (for the 'Bentley's Fast Food' content pack).
+[15:26:24 TRACE SMAPI] Content Patcher loaded asset 'Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley' (for the 'Bentley's Fast Food' content pack).
+[15:26:24 TRACE SMAPI] Content Patcher edited Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley (for the 'Bentley's Fast Food' content pack).
+[15:26:26 TRACE SMAPI] Content Patcher loaded asset 'Portraits/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot' (for the 'Bentley's Fast Food' content pack).
+[15:26:26 TRACE SMAPI] Content Patcher loaded asset 'Characters/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot' (for the 'Bentley's Fast Food' content pack).
+[15:26:26 TRACE SMAPI] Content Patcher loaded asset 'Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot' (for the 'Bentley's Fast Food' content pack).
+[15:26:26 TRACE SMAPI] Content Patcher edited Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot (for the 'Bentley's Fast Food' content pack).
+[15:26:26 TRACE SMAPI] Completed Task On Background id: Load_Locations in 3065.4018ms
+[15:26:26 TRACE game] gameMode was 'loadingMode (6)', set to 'playingGameMode (3)'.
+[15:26:27 TRACE game] setGameMode( 'playingGameMode (3)' )
+[15:26:27 TRACE SMAPI] Game loader done.
+[15:26:27 TRACE SMAPI] Content Patcher edited Data/animationDescriptions (for the 'Bentley's Fast Food' content pack).
+[15:26:27 TRACE SMAPI] Content Patcher edited Data/TriggerActions (for the 'Bentley's Fast Food' content pack).
+[15:26:27 TRACE SMAPI] Context: loaded save '_456256603', starting summer 2 Y1, locale set to . Single-player.
+[15:26:27 TRACE SMAPI] Try OnLoadStageChanged to Ready
+[15:26:27 TRACE SMAPI] Try raise SaveLoaded
+[15:26:27 TRACE CJB Cheats Menu] Requested cache invalidation for 'Data/Crops'.
+[15:26:28 TRACE SMAPI] CJB Cheats Menu edited Data/Crops.
+[15:26:28 TRACE SMAPI] Invalidated 1 asset names (Data/Crops).
+Propagated 1 core assets (Data/Crops).
+[15:26:28 INFO  Bentley's Fast Food (code part)] [DEV] SaveLoaded event fired
+[15:26:28 INFO  Bentley's Fast Food (code part)] Announcement 3.17.5 loaded (48 blocks).
+[15:26:28 INFO  Bentley's Fast Food (code part)] Update announcement already seen for this save.
+[15:26:28 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:26:28 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:26:28 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:26:28 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:26:28 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:26:28 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInterior'.
+[15:26:28 TRACE SMAPI] Content Patcher loaded asset 'Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInterior' (for the 'Bentley's Fast Food' content pack).
+[15:26:28 TRACE SMAPI] Content Patcher edited Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInterior (for the 'Bentley's Fast Food' content pack).
+[15:26:28 TRACE SMAPI] Invalidated 1 asset names (Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInterior).
+Propagated 1 core assets (Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInterior).
+[15:26:28 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley'.
+[15:26:28 TRACE SMAPI] Content Patcher loaded asset 'Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley' (for the 'Bentley's Fast Food' content pack).
+[15:26:28 TRACE SMAPI] Content Patcher edited Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley (for the 'Bentley's Fast Food' content pack).
+[15:26:28 TRACE SMAPI] Invalidated 1 asset names (Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley).
+Propagated 1 core assets (Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley).
+[15:26:28 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot'.
+[15:26:28 TRACE SMAPI] Content Patcher loaded asset 'Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot' (for the 'Bentley's Fast Food' content pack).
+[15:26:28 TRACE SMAPI] Content Patcher edited Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot (for the 'Bentley's Fast Food' content pack).
+[15:26:28 TRACE SMAPI] Content Patcher loaded asset 'Characters/Dialogue/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot' (for the 'Bentley's Fast Food' content pack).
+[15:26:28 TRACE SMAPI] Content Patcher edited Characters/Dialogue/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot (for the 'Bentley's Fast Food' content pack).
+[15:26:28 TRACE SMAPI] Invalidated 1 asset names (Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot).
+Propagated 1 core assets (Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot).
+[15:26:28 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:26:28 TRACE SMAPI] Content Patcher edited Maps/BusStop (for the 'Bentley's Fast Food' content pack).
+[15:26:28 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:26:28 INFO  Bentley's Fast Food (code part)] Farm Placement Mode: ON.
+[15:26:28 TRACE SMAPI] Try raise DayStarted
+[15:26:28 TRACE SMAPI] Tractor Mod loaded asset 'Mods/Pathoschild.TractorMod/Garage'.
+[15:26:28 TRACE SMAPI] Tractor Mod loaded asset 'Mods/Pathoschild.TractorMod/BuffIcon'.
+[15:26:28 TRACE Tractor Mod] Requested cache invalidation for 'Mods/Pathoschild.TractorMod/Garage'.
+[15:26:28 TRACE SMAPI] Tractor Mod loaded asset 'Mods/Pathoschild.TractorMod/Garage'.
+[15:26:28 TRACE SMAPI] Invalidated 1 asset names (Mods/Pathoschild.TractorMod/Garage).
+Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
+[15:26:28 TRACE Tractor Mod] Requested cache invalidation for 'Mods/Pathoschild.TractorMod/Tractor'.
+[15:26:28 TRACE SMAPI] Invalidated 0 cache entries.
+[15:26:28 TRACE SMAPI] Tractor Mod loaded asset 'Mods/Pathoschild.TractorMod/Tractor'.
+[15:26:28 TRACE Content Patcher] Requested cache invalidation for all assets matching a predicate.
+[15:26:28 TRACE SMAPI] Content Patcher loaded asset 'Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley' (for the 'Bentley's Fast Food' content pack).
+[15:26:28 TRACE SMAPI] Content Patcher edited Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley (for the 'Bentley's Fast Food' content pack).
+[15:26:28 TRACE SMAPI] Content Patcher loaded asset 'Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot' (for the 'Bentley's Fast Food' content pack).
+[15:26:28 TRACE SMAPI] Content Patcher edited Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot (for the 'Bentley's Fast Food' content pack).
+[15:26:28 TRACE SMAPI] Content Patcher loaded asset 'Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodInterior' (for the 'Bentley's Fast Food' content pack).
+[15:26:28 TRACE SMAPI] Content Patcher edited Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodInterior (for the 'Bentley's Fast Food' content pack).
+[15:26:28 TRACE SMAPI] Invalidated 4 asset names (Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley, Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot, Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodInterior, Maps/BusStop).
+Propagated 4 core assets (Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley, Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot, Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodInterior, Maps/BusStop).
+Updated NPC warp route cache.
+[15:26:28 INFO  Bentley's Fast Food (code part)] [DEV] world ready = true
+[15:26:28 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:26:28 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:26:28 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:26:28 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:26:28 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:26:28 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:26:28 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:26:29 TRACE game] Warping to Farm
+[15:26:30 TRACE SMAPI] Content Patcher edited Data/Events/Farm (for the 'Bentley's Fast Food' content pack).
+[15:26:30 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/FastFoodBuilding' (for the 'Bentley's Fast Food' content pack).
+[15:26:30 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:26:30 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:26:30 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:26:30 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:26:30 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:26:30 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:26:30 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:26:36 TRACE game] Warping to BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInteriorc9211045-c4fc-4fc3-9e80-b17e57499054
+[15:26:37 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:26:37 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:26:37 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:26:37 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:26:37 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:26:37 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:26:37 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:26:38 TRACE SMAPI] Content Patcher loaded asset 'Characters/Dialogue/BentleyPlayz.FastFoodUsefulStuff_Bentley' (for the 'Bentley's Fast Food' content pack).
+[15:26:38 TRACE SMAPI] Content Patcher edited Characters/Dialogue/BentleyPlayz.FastFoodUsefulStuff_Bentley (for the 'Bentley's Fast Food' content pack).
+[15:26:38 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:26:38 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:26:38 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:26:38 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:26:38 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:26:38 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:26:38 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:26:39 TRACE SMAPI] Content Patcher edited Data/Shops (for the 'Bentley's Fast Food' content pack).
+[15:26:40 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Dessert_IceCreamSundae' (for the 'Bentley's Fast Food' content pack).
+[15:26:40 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Dessert_SoftServeCone' (for the 'Bentley's Fast Food' content pack).
+[15:26:40 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Dessert_FudgeBrownie' (for the 'Bentley's Fast Food' content pack).
+[15:26:40 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Dessert_StrawberryCheesecake' (for the 'Bentley's Fast Food' content pack).
+[15:26:40 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Dessert_GlazedDonut' (for the 'Bentley's Fast Food' content pack).
+[15:26:48 INFO  Bentley's Fast Food (code part)] [DEV] heartbeat (mod alive), ticks so far = 1800
+[15:26:50 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:26:50 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:26:50 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:26:50 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:26:50 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:26:50 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:26:50 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:26:51 INFO  Bentley's Fast Food (code part)] [DEV] counter action used at tile 15,5
+[15:26:53 INFO  Bentley's Fast Food (code part)] [DEV] counter menu answer = seasonal
+[15:26:53 INFO  Bentley's Fast Food (code part)] [DEV] kiosk picker closed, cancelled = False, ignoring kiosk presses for 45 ticks
+[15:26:53 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Seasonal_SummerSlushie' (for the 'Bentley's Fast Food' content pack).
+[15:26:53 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Seasonal_SummerCornCup' (for the 'Bentley's Fast Food' content pack).
+[15:26:55 INFO  Bentley's Fast Food (code part)] [DEV] counter action used at tile 15,5
+[15:26:55 INFO  Bentley's Fast Food (code part)] [DEV] counter menu answer = breakfast
+[15:26:55 INFO  Bentley's Fast Food (code part)] [DEV] kiosk picker closed, cancelled = False, ignoring kiosk presses for 45 ticks
+[15:26:55 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Breakfast_PancakeStack' (for the 'Bentley's Fast Food' content pack).
+[15:26:55 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Breakfast_BaconEggSandwich' (for the 'Bentley's Fast Food' content pack).
+[15:26:55 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Breakfast_BreakfastBurrito' (for the 'Bentley's Fast Food' content pack).
+[15:26:55 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Breakfast_HashBrowns' (for the 'Bentley's Fast Food' content pack).
+[15:26:55 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Breakfast_OrangeJuice' (for the 'Bentley's Fast Food' content pack).
+[15:27:04 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:27:04 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:27:04 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:27:04 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:27:04 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:27:04 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:27:04 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:27:09 TRACE game] Warping to BentleyPlayz.FastFoodUsefulStuff_BentleysBedroom
+[15:27:10 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:27:10 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:27:10 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:27:10 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:27:10 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:27:10 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:27:10 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:27:13 TRACE game] Warping to BentleyPlayz.FastFoodUsefulStuff_BentleysRestaurant
+[15:27:14 TRACE SMAPI] Content Patcher loaded asset 'Data/Events/BentleyPlayz.FastFoodUsefulStuff_BentleysRestaurant' (for the 'Bentley's Fast Food' content pack).
+[15:27:14 TRACE SMAPI] Content Patcher edited Data/Events/BentleyPlayz.FastFoodUsefulStuff_BentleysRestaurant (for the 'Bentley's Fast Food' content pack).
+[15:27:14 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:27:14 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:27:14 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:27:14 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:27:14 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:27:14 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:27:14 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:27:15 INFO  Bentley's Fast Food (code part)] [DEV] action button pressed near a door tile: BedroomEntrance
+[15:27:15 INFO  Bentley's Fast Food (code part)] [DEV] UseDoor: door id = BedroomEntrance
+[15:27:15 INFO  Bentley's Fast Food (code part)] [DEV] hearts with Bentley (bedroom check) = 0
+[15:27:15 INFO  Bentley's Fast Food (code part)] [DEV] IsOpen (door unlocked) = true
+[15:27:15 INFO  Bentley's Fast Food (code part)] Door 'BedroomEntrance' open; warping to BentleyPlayz.FastFoodUsefulStuff_BentleysBedroom (6, 9).
+[15:27:15 TRACE game] Warping to BentleyPlayz.FastFoodUsefulStuff_BentleysBedroom
+[15:27:15 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:27:15 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:27:15 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:27:15 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:27:15 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:27:15 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:27:15 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:27:16 TRACE game] Warping to BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInteriorc9211045-c4fc-4fc3-9e80-b17e57499054
+[15:27:17 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:27:17 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:27:17 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:27:17 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:27:17 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:27:17 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:27:17 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:27:18 INFO  Bentley's Fast Food (code part)] [DEV] heartbeat (mod alive), ticks so far = 3600
+[15:27:18 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:27:18 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:27:18 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:27:18 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:27:18 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:27:18 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:27:18 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:27:19 TRACE game] Warping to BentleyPlayz.FastFoodUsefulStuff_BentleysBedroom
+[15:27:19 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:27:19 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:27:19 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:27:19 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:27:19 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:27:19 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:27:19 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:27:20 TRACE game] Warping to BentleyPlayz.FastFoodUsefulStuff_BentleysRestaurant
+[15:27:21 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:27:21 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:27:21 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:27:21 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:27:21 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:27:21 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:27:21 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:27:22 TRACE game] Warping to BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInteriorc9211045-c4fc-4fc3-9e80-b17e57499054
+[15:27:22 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:27:22 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:27:22 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:27:22 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:27:22 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:27:22 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:27:22 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:27:26 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Burger' (for the 'Bentley's Fast Food' content pack).
+[15:27:26 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Fries' (for the 'Bentley's Fast Food' content pack).
+[15:27:26 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Coke' (for the 'Bentley's Fast Food' content pack).
+[15:27:26 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Windex' (for the 'Bentley's Fast Food' content pack).
+[15:27:26 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/SnackPack' (for the 'Bentley's Fast Food' content pack).
+[15:27:26 TRACE SMAPI] Content Patcher edited Data/WorldMap (for the 'Bentley's Fast Food' content pack).
+[15:27:26 TRACE SMAPI] Content Patcher edited Data/mail (for the 'Bentley's Fast Food' content pack).
+[15:27:26 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Nuggets' (for the 'Bentley's Fast Food' content pack).
+[15:27:26 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Milkshake' (for the 'Bentley's Fast Food' content pack).
+[15:27:26 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Dessert_BananaSplit' (for the 'Bentley's Fast Food' content pack).
+[15:27:26 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Dessert_WindexSwirlCone' (for the 'Bentley's Fast Food' content pack).
+[15:27:26 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Seasonal_SpringBerryLemonade' (for the 'Bentley's Fast Food' content pack).
+[15:27:26 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Seasonal_SpringGardenWrap' (for the 'Bentley's Fast Food' content pack).
+[15:27:26 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Seasonal_FallPumpkinShake' (for the 'Bentley's Fast Food' content pack).
+[15:27:26 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Seasonal_FallApplePie' (for the 'Bentley's Fast Food' content pack).
+[15:27:26 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Seasonal_WinterHotCocoa' (for the 'Bentley's Fast Food' content pack).
+[15:27:26 TRACE SMAPI] Content Patcher loaded asset 'Mods/BentleyPlayz.FastFoodUsefulStuff/Seasonal_WinterChiliBowl' (for the 'Bentley's Fast Food' content pack).
+[15:27:31 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:27:31 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:27:31 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:27:31 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:27:31 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:27:31 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:27:31 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:27:31 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:27:31 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:27:31 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:27:31 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:27:31 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:27:31 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInterior'.
+[15:27:31 TRACE SMAPI] Content Patcher loaded asset 'Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInterior' (for the 'Bentley's Fast Food' content pack).
+[15:27:31 TRACE SMAPI] Content Patcher edited Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInterior (for the 'Bentley's Fast Food' content pack).
+[15:27:31 TRACE SMAPI] Invalidated 1 asset names (Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInterior).
+Propagated 1 core assets (Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInterior).
+[15:27:31 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley'.
+[15:27:31 TRACE SMAPI] Content Patcher loaded asset 'Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley' (for the 'Bentley's Fast Food' content pack).
+[15:27:31 TRACE SMAPI] Content Patcher edited Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley (for the 'Bentley's Fast Food' content pack).
+[15:27:31 TRACE SMAPI] Invalidated 1 asset names (Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley).
+Propagated 1 core assets (Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley).
+[15:27:31 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot'.
+[15:27:31 TRACE SMAPI] Content Patcher loaded asset 'Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot' (for the 'Bentley's Fast Food' content pack).
+[15:27:31 TRACE SMAPI] Content Patcher edited Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot (for the 'Bentley's Fast Food' content pack).
+[15:27:31 TRACE SMAPI] Invalidated 1 asset names (Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot).
+Propagated 1 core assets (Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot).
+[15:27:31 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:27:32 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:27:32 INFO  Bentley's Fast Food (code part)] Farm Placement Mode is OFF. The restaurant will use its normal Bus Stop location when available.
+[15:27:32 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:27:32 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:27:32 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:27:32 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:27:32 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:27:32 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:27:32 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:27:36 TRACE Content Patcher] Requested cache invalidation for all assets matching a predicate.
+[15:27:36 TRACE SMAPI] Content Patcher loaded asset 'Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot' (for the 'Bentley's Fast Food' content pack).
+[15:27:36 TRACE SMAPI] Content Patcher loaded asset 'Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley' (for the 'Bentley's Fast Food' content pack).
+[15:27:36 TRACE SMAPI] Content Patcher edited Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley (for the 'Bentley's Fast Food' content pack).
+[15:27:36 TRACE SMAPI] Content Patcher loaded asset 'Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodInterior' (for the 'Bentley's Fast Food' content pack).
+[15:27:36 TRACE SMAPI] Content Patcher edited Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodInterior (for the 'Bentley's Fast Food' content pack).
+[15:27:36 TRACE SMAPI] Content Patcher edited Maps/BusStop (for the 'Bentley's Fast Food' content pack).
+[15:27:36 TRACE SMAPI] Invalidated 4 asset names (Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley, Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot, Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodInterior, Maps/BusStop).
+Propagated 4 core assets (Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley, Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot, Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodInterior, Maps/BusStop).
+Updated NPC warp route cache.
+[15:27:36 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:27:36 TRACE SMAPI] Content Patcher edited Maps/BusStop (for the 'Bentley's Fast Food' content pack).
+[15:27:36 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:27:36 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:27:36 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:27:36 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:27:36 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:27:36 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:27:37 TRACE game] Warping to Farm
+[15:27:37 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:27:37 TRACE SMAPI] Content Patcher edited Maps/BusStop (for the 'Bentley's Fast Food' content pack).
+[15:27:37 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:27:37 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:27:37 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:27:37 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:27:37 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:27:37 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:27:46 TRACE game] Warping to BusStop
+[15:27:47 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:27:47 TRACE SMAPI] Content Patcher edited Maps/BusStop (for the 'Bentley's Fast Food' content pack).
+[15:27:47 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:27:47 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:27:47 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:27:47 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:27:47 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:27:47 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:27:48 INFO  Bentley's Fast Food (code part)] [DEV] heartbeat (mod alive), ticks so far = 5400
+[15:27:49 INFO  Bentley's Fast Food (code part)] Removed 2 tree(s) and 0 bush(es) from the Bus Stop.
+[15:27:50 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:27:50 TRACE SMAPI] Content Patcher edited Maps/BusStop (for the 'Bentley's Fast Food' content pack).
+[15:27:50 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:27:50 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:27:50 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:27:50 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:27:50 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:27:50 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:27:51 TRACE game] Warping to BentleyPlayz.FastFoodUsefulStuff_BentleysRestaurant
+[15:27:51 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:27:51 TRACE SMAPI] Content Patcher edited Maps/BusStop (for the 'Bentley's Fast Food' content pack).
+[15:27:51 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:27:51 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:27:51 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:27:51 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:27:51 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:27:51 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:27:53 INFO  Bentley's Fast Food (code part)] [DEV] counter action used at tile 15,5
+[15:27:55 INFO  Bentley's Fast Food (code part)] [DEV] kiosk picker closed, cancelled = True, ignoring kiosk presses for 45 ticks
+[15:27:55 INFO  Bentley's Fast Food (code part)] [DEV] counter action used at tile 15,5
+[15:27:57 INFO  Bentley's Fast Food (code part)] [DEV] kiosk picker closed, cancelled = True, ignoring kiosk presses for 300 ticks
+[15:27:57 INFO  Bentley's Fast Food (code part)] [DEV] counter action used at tile 15,5
+[15:27:58 INFO  Bentley's Fast Food (code part)] [DEV] kiosk picker closed, cancelled = True, ignoring kiosk presses for 600 ticks
+[15:27:58 INFO  Bentley's Fast Food (code part)] [DEV] counter action used at tile 15,5
+[15:27:59 INFO  Bentley's Fast Food (code part)] [DEV] kiosk picker closed, cancelled = True, ignoring kiosk presses for 600 ticks
+[15:27:59 INFO  Bentley's Fast Food (code part)] [DEV] counter action used at tile 15,5
+[15:28:00 INFO  Bentley's Fast Food (code part)] [DEV] kiosk picker closed, cancelled = True, ignoring kiosk presses for 600 ticks
+[15:28:01 INFO  Bentley's Fast Food (code part)] [DEV] counter action used at tile 15,5
+[15:28:01 INFO  Bentley's Fast Food (code part)] [DEV] kiosk picker closed, cancelled = True, ignoring kiosk presses for 600 ticks
+[15:28:04 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:28:04 TRACE SMAPI] Content Patcher edited Maps/BusStop (for the 'Bentley's Fast Food' content pack).
+[15:28:04 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:28:04 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:28:04 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:28:04 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:28:04 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:28:04 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:28:16 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:28:16 TRACE SMAPI] Content Patcher edited Maps/BusStop (for the 'Bentley's Fast Food' content pack).
+[15:28:16 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:28:16 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:28:16 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:28:16 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:28:16 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:28:16 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:28:18 INFO  Bentley's Fast Food (code part)] [DEV] heartbeat (mod alive), ticks so far = 7200
+[15:28:19 INFO  Bentley's Fast Food (code part)] [DEV] action button pressed near a door tile: BedroomEntrance
+[15:28:19 INFO  Bentley's Fast Food (code part)] [DEV] door tile found but the player is not adjacent, ignored; distance = 11.7
+[15:28:20 TRACE game] Warping to BentleyPlayz.FastFoodUsefulStuff_BentleysBedroom
+[15:28:21 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:28:21 TRACE SMAPI] Content Patcher edited Maps/BusStop (for the 'Bentley's Fast Food' content pack).
+[15:28:21 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:28:21 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:28:21 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:28:21 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:28:21 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:28:21 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
+[15:28:26 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Maps/BusStop'.
+[15:28:26 TRACE SMAPI] Content Patcher edited Maps/BusStop (for the 'Bentley's Fast Food' content pack).
+[15:28:26 TRACE SMAPI] Invalidated 1 asset names (Maps/BusStop).
+Propagated 1 core assets (Maps/BusStop).
+[15:28:26 TRACE Bentley's Fast Food (code part)] Requested cache invalidation for 'Data/Buildings'.
+[15:28:26 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[15:28:26 TRACE SMAPI] Shed Expanded edited Data/Buildings.
+[15:28:26 TRACE SMAPI] Content Patcher edited Data/Buildings (for the 'Bentley's Fast Food' content pack).
+[15:28:26 TRACE SMAPI] Invalidated 1 asset names (Data/Buildings).
+Propagated 1 core assets (Data/Buildings).
