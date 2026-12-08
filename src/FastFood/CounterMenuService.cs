@@ -55,7 +55,10 @@ internal sealed class CounterMenuService
 
         // Touch input can report a cursor tile anywhere on the screen, so require the player
         // to be next to the actual counter tile before opening either menu.
-        Point? dessertTarget = FindReachableTarget(Game1.player, facing, grab, cursor, IsDessertCounterTile);
+        // A mouse/touch tap is an explicit target. Do not fall back to the tile the farmer is facing:
+        // on mobile, that made taps anywhere nearby reopen the dessert kiosk while walking away.
+        bool useFacingTile = e.Button.IsActionButton();
+        Point? dessertTarget = FindReachableTarget(Game1.player, facing, grab, cursor, IsDessertCounterTile, useFacingTile);
         if (dessertTarget.HasValue)
         {
             this.context.Helper.Input.Suppress(e.Button);
@@ -63,7 +66,7 @@ internal sealed class CounterMenuService
             return;
         }
 
-        Point? counterTarget = FindReachableTarget(Game1.player, facing, grab, cursor, IsCounterTile);
+        Point? counterTarget = FindReachableTarget(Game1.player, facing, grab, cursor, IsCounterTile, useFacingTile);
         if (!counterTarget.HasValue)
             return;
 
@@ -81,9 +84,9 @@ internal sealed class CounterMenuService
 
     private static bool IsDessertCounterTile(Point tile) => tile.Y == 4 && tile.X >= 2 && tile.X <= 4;
 
-    private static Point? FindReachableTarget(Farmer player, Point facing, Point grab, Point cursor, Func<Point, bool> matches)
+    private static Point? FindReachableTarget(Farmer player, Point facing, Point grab, Point cursor, Func<Point, bool> matches, bool useFacingTile)
     {
-        if (matches(facing) && IsWithinReach(player, facing))
+        if (useFacingTile && matches(facing) && IsWithinReach(player, facing))
             return facing;
         if (matches(grab) && IsWithinReach(player, grab))
             return grab;
