@@ -79,7 +79,7 @@ internal sealed partial class ModEntry : Mod
         helper.Events.Content.AssetReady += this.OnAssetReady;
 
         // Farm building doors, Bentley's counter spot and kiosk walk-then-open.
-        _ = new Restaurant.FarmRestaurantFixes(helper, this.kiosk);
+        _ = new Restaurant.FarmRestaurantFixes(helper, this.kiosk, () => this.FarmPlacementMode);
 
         // Console commands (existing names unchanged, one new one).
         helper.ConsoleCommands.Add("bentley_announcement", "Bentley Playz: 'bentley_announcement show' opens the update announcement now; 'bentley_announcement reset' makes it appear again next time this save is loaded.", this.OnAnnouncementCommand);

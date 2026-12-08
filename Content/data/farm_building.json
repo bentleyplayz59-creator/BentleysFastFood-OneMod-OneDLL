@@ -16,6 +16,9 @@
       "LogName": "Register Bentley's Fast Food as a farm-placeable building",
       "Action": "EditData",
       "Target": "Data/Buildings",
+      "When": {
+        "BentleyPlayz.FastFoodUsefulStuff.Smapi/FarmRestaurantAvailable": "true"
+      },
       "Entries": {
         "BentleyPlayz.FastFoodUsefulStuff_RestaurantBuilding": {
           "Name": "Bentley's Fast Food",

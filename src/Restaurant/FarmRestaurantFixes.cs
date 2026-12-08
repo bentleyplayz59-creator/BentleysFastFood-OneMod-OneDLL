@@ -21,6 +21,7 @@ internal sealed class FarmRestaurantFixes
 
     private readonly IModHelper helper;
     private readonly KioskService kiosk;
+    private readonly Func<bool> farmPlacementMode;
     private Vector2? pendingKiosk;
     private string pendingKioskLocation = "";
     private int pendingKioskExpires;
@@ -28,10 +29,11 @@ internal sealed class FarmRestaurantFixes
     private Point farmReturnTile;
     private bool returnNow;
 
-    public FarmRestaurantFixes(IModHelper helper, KioskService kiosk)
+    public FarmRestaurantFixes(IModHelper helper, KioskService kiosk, Func<bool> farmPlacementMode)
     {
         this.helper = helper;
         this.kiosk = kiosk;
+        this.farmPlacementMode = farmPlacementMode;
         helper.Events.Input.ButtonPressed += this.OnButtonPressed;
         helper.Events.GameLoop.UpdateTicked += this.OnUpdateTicked;
         helper.Events.Player.Warped += this.OnWarped;
@@ -131,7 +133,7 @@ internal sealed class FarmRestaurantFixes
 
         this.UpdateKiosk();
         if (e.IsMultipleOf(30))
-            PlaceBentley();
+            PlaceBentley(this.farmPlacementMode());
     }
 
     private void UpdateKiosk()
@@ -161,7 +163,7 @@ internal sealed class FarmRestaurantFixes
     }
 
     /// <summary>NPC schedules can't path into a farm building's interior, so put Bentley behind the counter directly.</summary>
-    private static void PlaceBentley()
+    private static void PlaceBentley(bool farmPlacementMode)
     {
         if (!Context.IsMainPlayer || Game1.eventUp || Game1.isFestival() || Game1.activeClickableMenu != null
             || Game1.timeOfDay < 610 || Game1.timeOfDay >= 1800)
@@ -170,11 +172,11 @@ internal sealed class FarmRestaurantFixes
         if (npc == null)
             return;
 
-        GameLocation? target = FarmBuilding()?.indoors.Value;
+        GameLocation? target = farmPlacementMode ? FarmBuilding()?.indoors.Value : null;
         if (target == null)
         {
             // Main restaurant: only correct him once he has stopped walking in the wrong spot.
-            if (Game1.timeOfDay < 700 || npc.controller != null || npc.currentLocation?.NameOrUniqueName != ModContext.RestaurantLocation)
+            if (farmPlacementMode || Game1.timeOfDay < 700 || npc.controller != null || npc.currentLocation?.NameOrUniqueName != ModContext.RestaurantLocation)
                 return;
             target = npc.currentLocation;
         }

@@ -87,6 +87,7 @@ internal sealed partial class ModEntry
             {
                 this.lastFarmRestaurantBuilt = built;
                 this.InvalidateFarmRestaurantAssets();
+                this.RefreshRestaurantSchedules();
             }
         }
         if (Game1.activeClickableMenu is GameMenu gm && gm.GetCurrentPage() is OptionsPage page && this.optionPages.Add(page))
@@ -110,6 +111,7 @@ internal sealed partial class ModEntry
         if (!automaticFallback) Game1.chatBox?.addMessage(message, Color.Yellow);
         this.Monitor.Log(message, automaticFallback ? LogLevel.Warn : LogLevel.Info);
         if (enabled) this.ReconcileBentley(); else this.RestoreBentleyToRestaurant();
+        this.RefreshRestaurantSchedules();
     }
 
     internal bool RestaurantExists() => Game1.GetNumberBuildingsConstructed(RestaurantBuildingId, includeUnderConstruction: true) > 0;
@@ -194,7 +196,23 @@ internal sealed partial class ModEntry
         Game1.displayHUD=true;Game1.player.viewingLocation.Value=null;Game1.viewportFreeze=false;Game1.displayFarmer=true;
         Game1.player.forceCanMove();Game1.globalFadeToClear();Game1.activeClickableMenu=parent;
     }
-    internal void ReconcileBentleyAfterBuild()=>this.ReconcileBentley();
+    internal void ReconcileBentleyAfterBuild()
+    {
+        this.ReconcileBentley();
+        this.RefreshRestaurantSchedules();
+    }
+    private void RefreshRestaurantSchedules()
+    {
+        if (!Context.IsWorldReady) return;
+        this.Helper.GameContent.InvalidateCache("Characters/schedules/" + ModContext.ContentPackId + "_Bentley");
+        this.Helper.GameContent.InvalidateCache("Characters/schedules/" + ModContext.ContentPackId + "_RestaurantRobot");
+        NPC? bentley = Utility.fuzzyCharacterSearch("Bentley");
+        NPC? robot = Utility.fuzzyCharacterSearch("RestaurantRobot");
+        bentley?.TryLoadSchedule();
+        robot?.TryLoadSchedule();
+        bentley?.checkSchedule(Game1.timeOfDay);
+        robot?.checkSchedule(Game1.timeOfDay);
+    }
     private void ReconcileBentley()
     {
         // Farm Placement Mode must never teleport Bentley or replace his normal schedule.
