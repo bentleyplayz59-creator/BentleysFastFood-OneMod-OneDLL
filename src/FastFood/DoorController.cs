@@ -32,6 +32,7 @@ internal sealed class DoorController
 
     private const string MainEntrance = "MainEntrance";
     private const string BedroomEntrance = "BedroomEntrance";
+    private const float MaxDoorReachTiles = 1.5f;
 
     private readonly IModHelper helper;
     private readonly IMonitor monitor;
@@ -80,10 +81,10 @@ internal sealed class DoorController
 
         DevLog.Say("action button pressed near a door tile: ", door.DoorId);
 
-        Point playerTile = player.TilePoint;
-        if (Math.Abs(playerTile.X - door.Tile.X) > 2 || Math.Abs(playerTile.Y - door.Tile.Y) > 2)
+        float distance = Vector2.Distance(player.Tile, new Vector2(door.Tile.X, door.Tile.Y));
+        if (distance > MaxDoorReachTiles)
         {
-            DevLog.Say("door tile found but the player is more than 2 tiles away, ignored");
+            DevLog.Say("door tile found but the player is not adjacent, ignored; distance = ", distance);
             return;
         }
 
