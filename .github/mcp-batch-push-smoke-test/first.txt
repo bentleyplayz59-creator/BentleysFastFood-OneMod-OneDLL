@@ -1,0 +1,1 @@
+Harmless isolated smoke test for Batch Pushing for Dummies.
