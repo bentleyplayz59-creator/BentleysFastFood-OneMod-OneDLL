@@ -18,6 +18,7 @@ namespace BentleyPlayz.FastFoodUsefulStuff.Smapi;
 ///   Kiosk/      KioskService (the old Kiosk DLL)
 ///   BusStopGuard/  BusStopGuardService (the old BusStopGuard DLL)
 ///   Announcement/  update announcement
+///   Restaurant/    FarmRestaurantFixes (subscribes to its own events)
 /// </summary>
 internal sealed partial class ModEntry : Mod
 {
@@ -76,6 +77,9 @@ internal sealed partial class ModEntry : Mod
         helper.Events.Input.ButtonPressed += this.OnButtonPressed;
         helper.Events.Player.Warped += this.OnWarped;
         helper.Events.Content.AssetReady += this.OnAssetReady;
+
+        // Farm building doors, Bentley's counter spot and kiosk walk-then-open.
+        _ = new Restaurant.FarmRestaurantFixes(helper, this.kiosk);
 
         // Console commands (existing names unchanged, one new one).
         helper.ConsoleCommands.Add("bentley_announcement", "Bentley Playz: 'bentley_announcement show' opens the update announcement now; 'bentley_announcement reset' makes it appear again next time this save is loaded.", this.OnAnnouncementCommand);
