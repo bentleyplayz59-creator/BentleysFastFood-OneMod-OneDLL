@@ -84,7 +84,7 @@ internal sealed class DoorController
         float distance = Vector2.Distance(player.Tile, new Vector2(door.Tile.X, door.Tile.Y));
         if (distance > MaxDoorReachTiles)
         {
-            DevLog.Say("door tile found but the player is not adjacent, ignored; distance = ", distance);
+            DevLog.Say("door tile found but the player is not adjacent, ignored; distance = " + distance.ToString("0.0"));
             return;
         }
 
