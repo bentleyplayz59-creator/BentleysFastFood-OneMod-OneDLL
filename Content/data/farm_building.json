@@ -25,19 +25,40 @@
           "BuildCost": 0,
           "BuildMaterials": [],
           "BuildDays": 1,
-          "Size": {
-            "X": 8,
-            "Y": 7
-          },
-          "HumanDoor": {
-            "X": 3,
-            "Y": 5
-          },
+          "Size": { "X": 8, "Y": 7 },
+          "HumanDoor": { "X": 3, "Y": 6 },
           "IndoorMap": "{{ModId}}_FastFoodBuildingInterior",
           "IndoorMapType": "StardewValley.Shed",
           "BuildCondition": "BENTLEYPLAYZ_FASTFOOD_FARM_MODE, BUILDINGS_CONSTRUCTED All BentleyPlayz.FastFoodUsefulStuff_RestaurantBuilding 0 0 true",
-          "CollisionMap": "XXXXXXXX\nXXXXXXXX\nXXXXXXXX\nXXXXXXXX\nXXXXXXXX\nXXXXXXXX\nXXXOOXXX"
+          "CollisionMap": "XXXXXXXX\nXXXXXXXX\nXXXXXXXX\nXXXXXXXX\nXXXXXXXX\nXXXXXXXX\nXXXXXXXX"
         }
+      }
+    },
+    {
+      "LogName": "Farm interior: solid staff door (the DLL handles entering), counter and dessert actions",
+      "Action": "EditMap",
+      "Target": "Maps/{{ModId}}_FastFoodBuildingInterior",
+      "MapTiles": [
+        { "Position": { "X": 22, "Y": 3 }, "Layer": "Buildings", "SetTilesheet": "z_BentleyBedroom", "SetIndex": 77, "SetProperties": { "Passable": "F" } },
+        { "Position": { "X": 23, "Y": 3 }, "Layer": "Buildings", "SetTilesheet": "z_BentleyBedroom", "SetIndex": 78, "SetProperties": { "Passable": "F" } },
+        { "Position": { "X": 22, "Y": 2 }, "Layer": "Buildings", "SetProperties": { "Passable": "F" } },
+        { "Position": { "X": 23, "Y": 2 }, "Layer": "Buildings", "SetProperties": { "Passable": "F" } },
+        { "Position": { "X": 14, "Y": 5 }, "Layer": "Buildings", "SetProperties": { "Action": "{{ModId}}_CounterMenu" } },
+        { "Position": { "X": 15, "Y": 5 }, "Layer": "Buildings", "SetProperties": { "Action": "{{ModId}}_CounterMenu" } },
+        { "Position": { "X": 16, "Y": 5 }, "Layer": "Buildings", "SetProperties": { "Action": "{{ModId}}_CounterMenu" } },
+        { "Position": { "X": 17, "Y": 5 }, "Layer": "Buildings", "SetProperties": { "Action": "{{ModId}}_CounterMenu" } },
+        { "Position": { "X": 18, "Y": 5 }, "Layer": "Buildings", "SetProperties": { "Action": "{{ModId}}_CounterMenu" } },
+        { "Position": { "X": 2, "Y": 4 }, "Layer": "Buildings", "SetProperties": { "Action": "OpenShop {{ModId}}_DessertKiosk" } },
+        { "Position": { "X": 3, "Y": 4 }, "Layer": "Buildings", "SetProperties": { "Action": "OpenShop {{ModId}}_DessertKiosk" } },
+        { "Position": { "X": 4, "Y": 4 }, "Layer": "Buildings", "SetProperties": { "Action": "OpenShop {{ModId}}_DessertKiosk" } }
+      ]
+    },
+    {
+      "LogName": "Farm interior: same lighting as the main restaurant",
+      "Action": "EditMap",
+      "Target": "Maps/{{ModId}}_FastFoodBuildingInterior",
+      "MapProperties": {
+        "Light": "8 7 4  8 11 4  12 7 4  12 11 4  16 7 4  16 11 4  20 7 4  20 11 4  24 7 4  24 11 4  11 3 4  15 3 4  19 3 4  28 6 5  28 10 5  28 2 4  3 6 5  3 10 5  3 2 4"
       }
     }
   ]
