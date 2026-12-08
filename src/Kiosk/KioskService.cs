@@ -32,7 +32,7 @@ internal sealed class KioskService
     /// <summary>Per-player save data key (unchanged). Value = "totalDays:unitsUsedToday" (same as the old Kiosk DLL).</summary>
     public const string DiscountDataKey = "BentleyPlayz.FastFoodUsefulStuff/KioskDiscountDay";
 
-    private const float MaxReachTiles = 2.5f;
+    private const float MaxReachTiles = 1.5f;
     private const int OpenCooldownTicks = 20;
 
     private const string AnswerDesserts = "Desserts";
