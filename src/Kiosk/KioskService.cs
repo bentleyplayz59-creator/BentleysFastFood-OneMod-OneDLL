@@ -167,10 +167,13 @@ internal sealed class KioskService
     /// </summary>
     private Vector2? FindKioskTile(GameLocation location, ButtonPressedEventArgs e)
     {
-        List<Vector2> candidates = new List<Vector2> { e.Cursor.GrabTile, e.Cursor.Tile };
-        // The tile the player faces only counts for a keyboard / controller action key. A mouse click or a touch must
-        // really be on the kiosk, otherwise every tap next to it (walking away on a phone) opened the picker.
+        // On Android, GrabTile can remain over the kiosk while the finger is already tapping
+        // somewhere else to walk away. For direct mouse/touch input, only the actual cursor tile
+        // is authoritative. The tile below it still catches the kiosk's upper sprite half.
         bool mouseOrTouch = e.Button == SButton.MouseLeft || e.Button == SButton.MouseRight || e.Button == SButton.MouseMiddle;
+        List<Vector2> candidates = mouseOrTouch
+            ? new List<Vector2> { e.Cursor.Tile }
+            : new List<Vector2> { e.Cursor.GrabTile, e.Cursor.Tile };
         if (e.Button.IsActionButton() && !mouseOrTouch)
             candidates.Add(this.FacingTile());
 

@@ -39,7 +39,7 @@ internal sealed partial class ModEntry
         if (api is null) { this.Monitor.Log("Content Patcher API unavailable; farm-mode token wasn't registered.", LogLevel.Error); return; }
         api.RegisterToken(this.ModManifest, "FarmPlacementMode", () => new[] { this.FarmPlacementMode ? "true" : "false" });
         api.RegisterToken(this.ModManifest, "FarmRestaurantBuilt", () => new[] { this.FarmRestaurantBuilt() ? "true" : "false" });
-        api.RegisterToken(this.ModManifest, "FarmRestaurantAvailable", () => new[] { (this.FarmPlacementMode || this.RestaurantExists()) ? "true" : "false" });
+        api.RegisterToken(this.ModManifest, "FarmRestaurantAvailable", () => new[] { (!Context.IsWorldReady || this.FarmPlacementMode || this.RestaurantExists()) ? "true" : "false" });
         api.RegisterToken(this.ModManifest, "FarmRestaurantLocation", () =>
         {
             Building? building = this.GetFarmRestaurantBuilding();
@@ -60,6 +60,7 @@ internal sealed partial class ModEntry
         this.InvalidateFarmRestaurantAssets();
         this.ReconcileBentley();
         this.Monitor.Log($"Farm Placement Mode: {(this.farmPlacementMode ? "ON" : "OFF")}.", LogLevel.Info);
+        this.RefreshRestaurantSchedules();
     }
     private void OnRestaurantReturnedToTitle()
     {
@@ -82,6 +83,7 @@ internal sealed partial class ModEntry
         if (e.IsMultipleOf(60))
         {
             this.ReconcileBentley();
+            this.ReconcileStaffPositions();
             bool built = this.FarmRestaurantBuilt();
             if (this.lastFarmRestaurantBuilt != built)
             {
@@ -110,7 +112,6 @@ internal sealed partial class ModEntry
         Game1.addHUDMessage(new HUDMessage(message, 2));
         if (!automaticFallback) Game1.chatBox?.addMessage(message, Color.Yellow);
         this.Monitor.Log(message, automaticFallback ? LogLevel.Warn : LogLevel.Info);
-        if (enabled) this.ReconcileBentley(); else this.RestoreBentleyToRestaurant();
         this.RefreshRestaurantSchedules();
     }
 
@@ -212,43 +213,72 @@ internal sealed partial class ModEntry
         robot?.TryLoadSchedule();
         bentley?.checkSchedule(Game1.timeOfDay);
         robot?.checkSchedule(Game1.timeOfDay);
-        this.MoveStaffOutOfInactiveFarmRestaurant();
+        this.ReconcileStaffPositions();
     }
 
     /// <summary>
-    /// A mode change can leave an NPC physically inside the farm restaurant even after its
-    /// Content Patcher schedule has changed. Only correct NPCs still stuck in that interior;
-    /// otherwise their normal schedules, festivals, and events remain authoritative.
+    /// Keep both staff members at the destination selected by the active mode and schedule.
+    /// Bentley uses the restaurant during its daytime shift; the Robot covers that counter only
+    /// while Bentley is absent. Events and festivals remain in control of both NPCs.
     /// </summary>
-    private void MoveStaffOutOfInactiveFarmRestaurant()
+    private void ReconcileStaffPositions()
     {
-        if (this.farmPlacementMode || !Context.IsWorldReady || Game1.eventUp || Game1.isFestival())
+        if (!Context.IsMainPlayer || !Context.IsWorldReady || Game1.eventUp || Game1.isFestival())
             return;
 
-        GameLocation? farmInterior = this.GetFarmRestaurantBuilding()?.indoors.Value;
-        if (farmInterior is null)
-            return;
-
-        GameLocation? restaurant = Game1.getLocationFromName(ModContext.RestaurantLocation);
-        GameLocation? saloon = Game1.getLocationFromName("Saloon");
-        GameLocation? bedroom = Game1.getLocationFromName(ModContext.BedroomLocation);
         int time = Game1.timeOfDay;
+        GameLocation? bedroom = Game1.getLocationFromName(ModContext.BedroomLocation);
+        GameLocation? saloon = Game1.getLocationFromName("Saloon");
+        GameLocation? restaurant = Game1.getLocationFromName(ModContext.RestaurantLocation);
+        Building? building = this.GetFarmRestaurantBuilding();
+        GameLocation? farmInterior = building?.indoors.Value;
+        bool farmRestaurantReady = this.farmPlacementMode && this.FarmRestaurantBuilt() && farmInterior is not null;
 
         NPC? bentley = Utility.fuzzyCharacterSearch("Bentley");
-        if (bentley?.currentLocation?.NameOrUniqueName == farmInterior.NameOrUniqueName)
-        {
-            GameLocation? destination = time >= 2100 || time < 610 ? bedroom : time >= 1800 ? saloon : restaurant;
-            Vector2 tile = time >= 2100 || time < 610 ? new Vector2(10, 5) : time >= 1800 ? new Vector2(24, 17) : new Vector2(16, 4);
-            MoveNpcTo(bentley, destination, tile);
-        }
-
         NPC? robot = Utility.fuzzyCharacterSearch("RestaurantRobot");
-        if (robot?.currentLocation?.NameOrUniqueName == farmInterior.NameOrUniqueName)
+
+        GameLocation? workLocation = null;
+        Vector2 bentleyTile = new(16, 4);
+        if (time >= 2100 || time < 610)
         {
-            GameLocation? destination = time >= 1800 ? restaurant : bedroom;
-            Vector2 tile = time >= 1800 ? new Vector2(15, 4) : new Vector2(2, 9);
-            MoveNpcTo(robot, destination, tile);
+            EnsureNpcAt(bentley, bedroom, new Vector2(7, 9));
         }
+        else if (time >= 1800)
+        {
+            EnsureNpcAt(bentley, saloon, new Vector2(24, 17));
+        }
+        else
+        {
+            workLocation = farmRestaurantReady ? farmInterior : (this.farmPlacementMode ? saloon : restaurant);
+            if (workLocation == saloon)
+                bentleyTile = new Vector2(24, 17);
+            EnsureNpcAt(bentley, workLocation, bentleyTile);
+
+            // During the restaurant's daytime shift, the Robot covers the counter if Bentley
+            // hasn't reached his assigned restaurant. It returns to its bedroom once he arrives.
+            if (workLocation is not null && workLocation != saloon)
+            {
+                bool bentleyPresent = bentley?.currentLocation?.NameOrUniqueName == workLocation.NameOrUniqueName;
+                if (bentleyPresent)
+                    EnsureNpcAt(robot, bedroom, new Vector2(2, 9));
+                else
+                    EnsureNpcAt(robot, workLocation, new Vector2(15, 4));
+            }
+        }
+    }
+
+    private static void EnsureNpcAt(NPC? npc, GameLocation? destination, Vector2 tile)
+    {
+        if (npc is null || destination is null)
+            return;
+
+        bool wrongLocation = npc.currentLocation?.NameOrUniqueName != destination.NameOrUniqueName;
+        bool strandedInSameLocation = !wrongLocation && npc.controller is null
+            && Vector2.Distance(npc.Tile, tile) > 2.5f;
+        if (!wrongLocation && !strandedInSameLocation)
+            return;
+
+        MoveNpcTo(npc, destination, tile);
     }
 
     private static void MoveNpcTo(NPC npc, GameLocation? destination, Vector2 tile)
@@ -269,13 +299,6 @@ internal sealed partial class ModEntry
         this.cachedBentley ??= Utility.fuzzyCharacterSearch("Bentley");
         if (this.cachedBentley is not null)
             this.cachedBentley.willDestroyObjectsUnderfoot = false;
-    }
-    private void RestoreBentleyToRestaurant()
-    {
-        if(!Context.IsWorldReady)return;this.cachedBentley??=Utility.fuzzyCharacterSearch("Bentley");
-        NPC? npc=this.cachedBentley;GameLocation? loc=Game1.getLocationFromName(ModContext.RestaurantLocation);if(npc is null||loc is null)return;
-        npc.DefaultMap=loc.NameOrUniqueName;npc.DefaultPosition=new Vector2(16*64,4*64);
-        // Do not warp Bentley here; the game schedule and event system decide his location.
     }
 }
 

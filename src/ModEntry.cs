@@ -131,6 +131,19 @@ internal sealed partial class ModEntry : Mod
         this.RegisterRestaurantToken();
         this.RegisterBetterGameMenuIntegration();
 
+        // Preload this map before SaveGame restores existing farm buildings. Without this,
+        // a building saved from an earlier session can reach updateDoors() with a null map
+        // before Content Patcher lazily loads the custom interior.
+        try
+        {
+            _ = this.Helper.GameContent.Load<xTile.Map>("Maps/" + ModContext.ContentPackId + "_FastFoodBuildingInterior");
+            this.Monitor.Log("Preloaded the farm restaurant interior map before save loading.", LogLevel.Info);
+        }
+        catch (Exception ex)
+        {
+            this.Monitor.Log($"Could not preload the farm restaurant interior map: {ex}", LogLevel.Error);
+        }
+
         bool packLoaded = this.Helper.ModRegistry.IsLoaded(ModContext.ContentPackId);
         DevLog.Say("Content Patcher pack BentleyPlayz.FastFoodUsefulStuff loaded = ", packLoaded);
         if (!packLoaded)
