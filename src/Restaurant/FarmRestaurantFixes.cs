@@ -198,9 +198,6 @@ internal sealed class FarmRestaurantFixes
         string? previousLocation = npc.currentLocation?.NameOrUniqueName;
         Game1.warpCharacter(npc, target, CounterSpot);
         npc.faceDirection(2);
-        DevLog.Say("Bentley placement fallback: mode=", farmPlacementMode,
-            ", destination=", target.NameOrUniqueName,
-            ", tile=", CounterSpot.X + "," + CounterSpot.Y,
-            ", previous=", previousLocation ?? "(none)");
+        DevLog.Say($"Bentley placement fallback: mode={farmPlacementMode}, destination={target.NameOrUniqueName}, tile={CounterSpot.X},{CounterSpot.Y}, previous={previousLocation ?? "(none)"}");
     }
 }
