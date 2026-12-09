@@ -1,3 +1,12 @@
+## 3.18.0 patch (static review; Android runtime test required)
+- Removed DLL-side schedule reconciliation that warped Bentley and the Robot to hard-coded destinations every 60 ticks. Content Patcher schedules remain authoritative.
+- Farm-interior fallback now runs only when Bentley is outside the target location and has no active path/controller. Once he's in the correct location, the code no longer snaps him to a fixed tile every 30 ticks.
+- Added diagnostic logging for any farm-placement fallback warp, including mode, destination map, tile, and previous location.
+- Retained the save-load-safe building availability token and early farm-interior map preload from 3.17.9.
+- Retained direct-touch kiosk targeting so taps away from the kiosk don't use stale GrabTile data.
+- Not changed: automatically demolishing an existing farm restaurant when Farm Placement Mode is switched off. That would delete player save data; use the existing Delete Restaurant action if it should be removed.
+- Not yet verified in-game: save loading with an existing farm building, mode switching, Bentley/Robot schedules, Android kiosk dismissal, farm-building entry/exit, and Bus Stop map restoration.
+
 ## 3.17.4 source corrections (static review; Android runtime test still required)
 - Farm-building texture, interior map, and Data/Buildings entry are loaded consistently; BuildCondition still controls whether the player can build it. This avoids loading a saved building before its interior map and building data are available.
 - The duplicate Bus Stop door patch that targeted missing tiles in Farm Placement Mode was removed. The actual Bus Stop restaurant patch creates the door tiles and sets Passable=F.

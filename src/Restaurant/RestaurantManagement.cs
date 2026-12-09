@@ -83,7 +83,7 @@ internal sealed partial class ModEntry
         if (e.IsMultipleOf(60))
         {
             this.ReconcileBentley();
-            this.ReconcileStaffPositions();
+
             bool built = this.FarmRestaurantBuilt();
             if (this.lastFarmRestaurantBuilt != built)
             {
@@ -213,7 +213,7 @@ internal sealed partial class ModEntry
         robot?.TryLoadSchedule();
         bentley?.checkSchedule(Game1.timeOfDay);
         robot?.checkSchedule(Game1.timeOfDay);
-        this.ReconcileStaffPositions();
+
     }
 
     /// <summary>
@@ -221,76 +221,6 @@ internal sealed partial class ModEntry
     /// Bentley uses the restaurant during its daytime shift; the Robot covers that counter only
     /// while Bentley is absent. Events and festivals remain in control of both NPCs.
     /// </summary>
-    private void ReconcileStaffPositions()
-    {
-        if (!Context.IsMainPlayer || !Context.IsWorldReady || Game1.eventUp || Game1.isFestival())
-            return;
-
-        int time = Game1.timeOfDay;
-        GameLocation? bedroom = Game1.getLocationFromName(ModContext.BedroomLocation);
-        GameLocation? saloon = Game1.getLocationFromName("Saloon");
-        GameLocation? restaurant = Game1.getLocationFromName(ModContext.RestaurantLocation);
-        Building? building = this.GetFarmRestaurantBuilding();
-        GameLocation? farmInterior = building?.indoors.Value;
-        bool farmRestaurantReady = this.farmPlacementMode && this.FarmRestaurantBuilt() && farmInterior is not null;
-
-        NPC? bentley = Utility.fuzzyCharacterSearch("Bentley");
-        NPC? robot = Utility.fuzzyCharacterSearch("RestaurantRobot");
-
-        GameLocation? workLocation = null;
-        Vector2 bentleyTile = new(16, 4);
-        if (time >= 2100 || time < 610)
-        {
-            EnsureNpcAt(bentley, bedroom, new Vector2(7, 9));
-        }
-        else if (time >= 1800)
-        {
-            EnsureNpcAt(bentley, saloon, new Vector2(24, 17));
-        }
-        else
-        {
-            workLocation = farmRestaurantReady ? farmInterior : (this.farmPlacementMode ? saloon : restaurant);
-            if (workLocation == saloon)
-                bentleyTile = new Vector2(24, 17);
-            EnsureNpcAt(bentley, workLocation, bentleyTile);
-
-            // During the restaurant's daytime shift, the Robot covers the counter if Bentley
-            // hasn't reached his assigned restaurant. It returns to its bedroom once he arrives.
-            if (workLocation is not null && workLocation != saloon)
-            {
-                bool bentleyPresent = bentley?.currentLocation?.NameOrUniqueName == workLocation.NameOrUniqueName;
-                if (bentleyPresent)
-                    EnsureNpcAt(robot, bedroom, new Vector2(2, 9));
-                else
-                    EnsureNpcAt(robot, workLocation, new Vector2(15, 4));
-            }
-        }
-    }
-
-    private static void EnsureNpcAt(NPC? npc, GameLocation? destination, Vector2 tile)
-    {
-        if (npc is null || destination is null)
-            return;
-
-        bool wrongLocation = npc.currentLocation?.NameOrUniqueName != destination.NameOrUniqueName;
-        bool strandedInSameLocation = !wrongLocation && npc.controller is null
-            && Vector2.Distance(npc.Tile, tile) > 2.5f;
-        if (!wrongLocation && !strandedInSameLocation)
-            return;
-
-        MoveNpcTo(npc, destination, tile);
-    }
-
-    private static void MoveNpcTo(NPC npc, GameLocation? destination, Vector2 tile)
-    {
-        if (destination is null)
-            return;
-        npc.controller = null;
-        npc.temporaryController = null;
-        npc.Halt();
-        Game1.warpCharacter(npc, destination, tile);
-        npc.faceDirection(2);
-    }
     private void ReconcileBentley()
     {
         // Farm Placement Mode must never teleport Bentley or replace his normal schedule.

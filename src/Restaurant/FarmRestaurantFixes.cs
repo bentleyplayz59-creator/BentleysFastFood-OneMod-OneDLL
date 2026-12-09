@@ -184,13 +184,23 @@ internal sealed class FarmRestaurantFixes
                 return;
             target = npc.currentLocation;
         }
-        if (npc.currentLocation == target && npc.Tile == CounterSpot)
+        // The active schedule owns Bentley's position once he's in the correct location.
+        // Don't snap him back to one fixed tile every half-second; that interrupts pathfinding
+        // and can leave him rendered outside a smaller map after a location transition.
+        if (npc.currentLocation?.NameOrUniqueName == target.NameOrUniqueName)
             return;
 
-        npc.controller = null;
-        npc.temporaryController = null;
+        // Let any current schedule path finish before applying the one-time farm-interior fallback.
+        if (npc.controller != null || npc.temporaryController != null)
+            return;
+
         npc.Halt();
+        string? previousLocation = npc.currentLocation?.NameOrUniqueName;
         Game1.warpCharacter(npc, target, CounterSpot);
         npc.faceDirection(2);
+        DevLog.Say("Bentley placement fallback: mode=", farmPlacementMode,
+            ", destination=", target.NameOrUniqueName,
+            ", tile=", CounterSpot.X + "," + CounterSpot.Y,
+            ", previous=", previousLocation ?? "(none)");
     }
 }
