@@ -1,0 +1,204 @@
+[00:05:31 INFO  SMAPI] SMAPI v4.3.2.5 - 1775226918 with Stardew Valley 1.6.15.3 build 26177 on Android Unix 37.0.0.0
+[00:05:31 INFO  SMAPI] Launcher v42.1.0 - 1791588623
+[00:05:31 INFO  SMAPI] Mods go here: /storage/emulated/0/Android/data/abc.smapi.gameloader/files/Mods
+[00:05:31 TRACE SMAPI] Log started at 2026-12-10T05:05:31 UTC
+[00:05:31 TRACE SMAPI] Starting saves backup...
+[00:05:31 TRACE SMAPI] Already backed up today.
+[00:05:31 TRACE SMAPI] On ApplyHarmonyPatchAll()..
+[00:05:31 TRACE SMAPI] Done harmony.PatchAll()
+[00:05:31 TRACE SMAPI] MobileFarmChooserPatcher patched
+[00:05:31 INFO  SMAPI] You enabled developer mode, so the console will be much more verbose. You can disable it by installing the non-developer version of SMAPI.
+[00:05:31 DEBUG SMAPI] Waiting for game to launch...
+[00:05:32 TRACE game] Instance_Initialize() finished, elapsed = '00:00:00.4099354'
+[00:05:33 TRACE game] Instance_LoadContent() finished, elapsed = '00:00:00.4071448'
+[00:05:33 DEBUG SMAPI] Loading mod metadata...
+[00:05:33 DEBUG SMAPI] Loading mods...
+[00:05:34 TRACE SMAPI]    Debug Mode (from Mods/Mods/DebugMode/DebugMode.dll, ID: Pathoschild.DebugMode, assembly version: 1.17.4)...
+[00:05:34 TRACE SMAPI]       Rewrote DebugMode.dll to fix Game1.get_locations method...
+[00:05:34 TRACE SMAPI]       Rewrote DebugMode.dll to fix IClickableMenu.drawTextureBox (added missing optional parameters)...
+[00:05:35 TRACE SMAPI]    Tractor Mod (from Mods/Mods/TractorMod/TractorMod.dll, ID: Pathoschild.TractorMod, assembly version: 4.24.3)...
+[00:05:35 TRACE SMAPI]       Rewrote TractorMod.dll to fix Game1.get_locations method...
+[00:05:35 TRACE SMAPI]       Rewrote TractorMod.dll to fix IClickableMenu.drawTextureBox (added missing optional parameters)...
+[00:05:35 TRACE SMAPI]       Rewrote TractorMod.dll to fix Replace Method: System.Void StardewValley.ICue::set_Volume(System.Single)...
+[00:05:35 TRACE SMAPI]    Tractor Smash (from Mods/Mods/TractorSmash/TractorSmash.dll, ID: BentleyPlayz.TractorSmash, assembly version: 1.0.0)...
+[00:05:35 TRACE SMAPI]    Noclip Mode (from Mods/Mods/NoclipMode/NoclipMode.dll, ID: Pathoschild.NoclipMode, assembly version: 1.3.20)...
+[00:05:36 TRACE SMAPI]       Rewrote NoclipMode.dll to fix Game1.get_locations method...
+[00:05:36 TRACE SMAPI]       Rewrote NoclipMode.dll to fix IClickableMenu.drawTextureBox (added missing optional parameters)...
+[00:05:36 TRACE SMAPI]    CJB Item Spawner (from Mods/Mods/CJBItemSpawner/CJBItemSpawner.dll, ID: CJBok.ItemSpawner, assembly version: 2.5.1)...
+[00:05:36 TRACE SMAPI]       Rewrote CJBItemSpawner.dll to fix Game1.get_locations method, ItemGrabMenu..ctor constructor, MenuWithInventory.get_heldItem method, MenuWithInventory.set_heldItem method...
+[00:05:36 TRACE SMAPI]       Rewrote CJBItemSpawner.dll to fix IClickableMenu.drawTextureBox (added missing optional parameters), TextBox..ctor (added missing optional parameters), Utility.getTrashReclamationPrice (added missing optional parameters)...
+[00:05:36 TRACE SMAPI]    Content Patcher (from Mods/Mods/ContentPatcher/ContentPatcher.dll, ID: Pathoschild.ContentPatcher, assembly version: 2.9.1)...
+[00:05:37 TRACE SMAPI]       Rewrote ContentPatcher.dll to fix Game1.get_locations method...
+[00:05:37 TRACE SMAPI]       Rewrote ContentPatcher.dll to fix IClickableMenu.drawTextureBox (added missing optional parameters)...
+[00:05:37 TRACE SMAPI]       Rewrote ContentPatcher.dll to fix Replace Method: !!0 Force.DeepCloner.DeepClonerExtensions::DeepClone<T>(!!0), Replace Method: System.Void Microsoft.Xna.Framework.Graphics.Texture2D::GetData<Microsoft.Xna.Framework.Color>(!!0[])...
+[00:05:37 TRACE SMAPI]    Console Commands (from Mods/Mods/ConsoleCommands/ConsoleCommands.dll, ID: SMAPI.ConsoleCommands, assembly version: 4.2.1)...
+[00:05:37 TRACE SMAPI]       Rewrote ConsoleCommands.dll to fix Game1.get_locations method, StardewValley.Game1/BundleType type...
+[00:05:37 TRACE SMAPI]    CJB Cheats Menu (from Mods/Mods/CJBCheatsMenu/CJBCheatsMenu.dll, ID: CJBok.CheatsMenu, assembly version: 1.42.0)...
+[00:05:38 TRACE SMAPI]       Rewrote CJBCheatsMenu.dll to fix Game1.get_locations method...
+[00:05:38 TRACE SMAPI]       Rewrote CJBCheatsMenu.dll to fix IClickableMenu.drawHoverText (added missing optional parameters), IClickableMenu.drawTextureBox (added missing optional parameters)...
+[00:05:38 TRACE SMAPI]       Rewrote CJBCheatsMenu.dll to fix Replace Method: System.Void StardewValley.Menus.OptionsElement::draw(Microsoft.Xna.Framework.Graphics.SpriteBatch,System.Int32,System.Int32,StardewValley.Menus.IClickableMenu)...
+[00:05:38 TRACE SMAPI]    TwitchChatMod (from Mods/TwitchChatMod/TwitchChatMod.dll, ID: Miihau.TwitchChatMod, assembly version: 1.0.0)...
+[00:05:38 TRACE SMAPI]    Virtual Keyboard (from Mods/VirtualKeyboard/VirtualKeyboard.dll, ID: NRTnarathip.VirtualKeyboard, assembly version: 2.1.1)...
+[00:05:38 TRACE SMAPI]       Rewrote VirtualKeyboard.dll for OS...
+[00:05:38 TRACE SMAPI]       Rewrote VirtualKeyboard.dll to fix Microsoft.Xna.Framework.Input.KeyboardInput type...
+[00:05:38 TRACE SMAPI]       Detected game patcher in assembly VirtualKeyboard.dll.
+[00:05:38 TRACE SMAPI]       Detected direct console access (System.Console type) in assembly VirtualKeyboard.dll.
+[00:05:38 TRACE SMAPI]    SMAPI Log Uploader (from Mods/SMAPI-Log-Uploader/SMAPI-Log-Uploader.dll, ID: BentleyPlayz.SMAPI-Log-Uploader, assembly version: 1.0.0)...
+[00:05:38 TRACE SMAPI]       Rewrote SMAPI-Log-Uploader.dll to fix OptionsPage.options field...
+[00:05:38 TRACE SMAPI]       Rewrote SMAPI-Log-Uploader.dll to fix OptionsButton..ctor (added missing optional parameters)...
+[00:05:38 TRACE SMAPI]    Arcade Anywhere (from Mods/ArcadeAnywhere/BentleyPlayz.ArcadeAnywhere.dll, ID: BentleyPlayz.ArcadeAnywhere, assembly version: 1.2.5)...
+[00:05:38 TRACE SMAPI]       Rewrote BentleyPlayz.ArcadeAnywhere.dll to fix GameMenu..ctor constructor...
+[00:05:38 TRACE SMAPI]       Rewrote BentleyPlayz.ArcadeAnywhere.dll to fix IClickableMenu.drawHoverText (added missing optional parameters)...
+[00:05:38 INFO  SMAPI] Loaded 12 mods:
+[00:05:38 INFO  SMAPI]    Arcade Anywhere 1.2.5 by Bentley Playz | Adds a native clickable Play Arcade component to the vanilla inventory page and opens a launcher for both vanilla arcade games.
+[00:05:38 INFO  SMAPI]    CJB Cheats Menu 1.42.0 by CJBok and Pathoschild | Simple in-game cheats menu!
+[00:05:38 INFO  SMAPI]    CJB Item Spawner 2.5.1 by CJBok and Pathoschild | Simple in-game item spawner! & Support for android by NRTnarathip
+[00:05:38 INFO  SMAPI]    Console Commands 4.2.1 by SMAPI | Adds SMAPI console commands that let you manipulate the game.
+[00:05:38 INFO  SMAPI]    Content Patcher 2.9.1 by Pathoschild | Loads content packs which edit game data, images, and maps without changing the game files.
+[00:05:38 INFO  SMAPI]    Debug Mode 1.17.4 by Pathoschild | Enables an overlay which provides debug information and unlocks the game's debug hotkeys.
+[00:05:38 INFO  SMAPI]    Noclip Mode 1.3.20 by Pathoschild | Press a key to enable noclip mode (which lets you walk through anything).
+[00:05:38 INFO  SMAPI]    SMAPI Log Uploader 1.0.0 by Bentley Playz | Manually upload the latest SMAPI log to a configurable GitHub repository from the in-game Options menu.
+[00:05:38 INFO  SMAPI]    Tractor Mod 4.24.3 by Pathoschild | Lets you buy a tractor to more efficiently work with crops, clear twigs and rocks, etc.
+[00:05:38 INFO  SMAPI]    Tractor Smash 1.0.0 by BentleyPlayz | Companion for Tractor Mod: while riding the tractor, rocks, trees, stumps, twigs, weeds and bushes in range are smashed and crops are watered, with no tools in hand.
+[00:05:38 INFO  SMAPI]    TwitchChatMod 1.2.1 by Miihau | Adds Twitch Chat to the in game chat.
+[00:05:38 INFO  SMAPI]    Virtual Keyboard 2.1.1 by NRTnarathip | Virtual Keyboard for android
+
+[00:05:38 INFO  SMAPI]    Patched game code
+[00:05:38 INFO  SMAPI]    --------------------------------------------------
+[00:05:38 INFO  SMAPI]       These mods directly change the game code. They're more likely to cause errors or bugs in-game; if
+[00:05:38 INFO  SMAPI]       your game has issues, try removing these first. Otherwise you can ignore this warning.
+
+[00:05:38 INFO  SMAPI]       - Virtual Keyboard
+
+[00:05:38 TRACE SMAPI]    Direct console access
+[00:05:38 TRACE SMAPI]    --------------------------------------------------
+[00:05:38 TRACE SMAPI]       These mods access the SMAPI console window directly. This is more fragile, and their output may not
+[00:05:38 TRACE SMAPI]       be logged by SMAPI.
+
+[00:05:38 TRACE SMAPI]       - Virtual Keyboard
+
+[00:05:38 DEBUG SMAPI]    No update keys
+[00:05:38 DEBUG SMAPI]    --------------------------------------------------
+[00:05:38 DEBUG SMAPI]       These mods have no update keys in their manifest. SMAPI may not notify you about updates for these
+[00:05:38 DEBUG SMAPI]       mods. Consider notifying the mod authors about this problem.
+
+[00:05:38 DEBUG SMAPI]       - Arcade Anywhere
+[00:05:38 DEBUG SMAPI]       - SMAPI Log Uploader
+[00:05:38 DEBUG SMAPI]       - Tractor Smash
+[00:05:38 DEBUG SMAPI]       - Virtual Keyboard
+
+[00:05:38 DEBUG SMAPI] Launching mods...
+[00:05:38 TRACE Tractor Mod] Requested cache invalidation for 'Data/Buildings'.
+[00:05:38 TRACE SMAPI] Invalidated 0 cache entries.
+[00:05:38 TRACE CJB Item Spawner] Started with menu key I.
+[00:05:38 TRACE SMAPI]    Found mod-provided API (ContentPatcher.Framework.ContentPatcherAPI).
+[00:05:38 TRACE CJB Cheats Menu] Started with menu key P.
+[00:05:38 INFO  SMAPI Log Uploader] Loaded. Use the 'Upload SMAPI Log' button on the vanilla Options page.
+[00:05:38 INFO  Arcade Anywhere] Arcade Anywhere loaded. Play Arcade is injected into the vanilla inventory page without Harmony.
+[00:05:38 DEBUG SMAPI] Mods loaded and ready!
+[00:05:38 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[00:05:40 TRACE SMAPI] Starting load cueModificationData...
+[00:05:40 TRACE game] setGameMode( 'titleScreenGameMode (0)' )
+[00:05:40 INFO  SMAPI] Type 'help' for help, or 'help <cmd>' for a command's usage
+[00:05:40 TRACE game] Registered trigger action handler 'Pathoschild.ContentPatcher_MigrateIds'.
+[00:05:47 TRACE game] Loading manifest...
+[00:05:47 TRACE game] EnsureManifestInitialized() finished, elapsed = '00:00:00.0429451'
+[00:05:51 TRACE game] gameMode was 'titleScreenGameMode (0)', set to 'loadingMode (6)'.
+[00:05:51 TRACE SMAPI] Game loader with AndroidSaveLoader currentLoader.MoveNext()
+[00:05:51 TRACE SMAPI] Try StartTask name: 'Load_ReadSave' on Android SModHook
+[00:05:51 TRACE SMAPI] Starting Task On Background id: 'Load_ReadSave'
+[00:05:57 TRACE SMAPI] Completed Task On Background id: Load_ReadSave in 6172.5525ms
+[00:05:57 TRACE SMAPI] Try StartTask name: 'Load_LoadForNewGame' on Android SModHook
+[00:05:57 TRACE SMAPI] Starting Task On Background id: 'Load_LoadForNewGame'
+[00:06:01 TRACE SMAPI] Completed Task On Background id: Load_LoadForNewGame in 3581.5344ms
+[00:06:01 TRACE SMAPI] Try StartTask name: 'Load_Farmer' on Android SModHook
+[00:06:01 TRACE SMAPI] Starting Task On Background id: 'Load_Farmer'
+[00:06:01 TRACE SMAPI] Completed Task On Background id: Load_Farmer in 0.3806ms
+[00:06:01 TRACE SMAPI] Try StartTask name: 'Load_Locations' on Android SModHook
+[00:06:01 TRACE SMAPI] Starting Task On Background id: 'Load_Locations'
+[00:06:01 WARN  game] Ignored unknown location 'BentleyPlayz.FastFoodUsefulStuff_BentleysRestaurant' in save data.
+[00:06:01 WARN  game] Ignored unknown location 'BentleyPlayz.FastFoodUsefulStuff_BentleysBedroom' in save data, including NPC 'BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot'.
+[00:06:01 WARN  game] Can't read map property 'DayTiles' for location 'BentleyPlayz_ExpandedShed731a031b-06e7-4d8d-a5e7-16fafe338974' because the map is null.
+[00:06:01 WARN  game] Can't read map property 'DayTiles' for location 'BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInteriorc9211045-c4fc-4fc3-9e80-b17e57499054' because the map is null.
+[00:06:01 WARN  game] Can't read map property 'UniquePortrait' for location 'BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInteriorc9211045-c4fc-4fc3-9e80-b17e57499054' because the map is null.
+[00:06:01 WARN  game] Can't read map property 'UniqueSprite' for location 'BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInteriorc9211045-c4fc-4fc3-9e80-b17e57499054' because the map is null.
+[00:06:01 WARN  game] NPC BentleyPlayz.FastFoodUsefulStuff_Bentley can't load portraits from 'Portraits/BentleyPlayz.FastFoodUsefulStuff_Bentley': Microsoft.Xna.Framework.Content.ContentLoadException: The content file was not found.
+ ---> System.IO.FileNotFoundException: Could not find file '/storage/emulated/0/Android/data/abc.smapi.gameloader/files/Stardew Assets/Content/Portraits/BentleyPlayz.FastFoodUsefulStuff_Bentley.xnb'.
+File name: '/storage/emulated/0/Android/data/abc.smapi.gameloader/files/Stardew Assets/Content/Portraits/BentleyPlayz.FastFoodUsefulStuff_Bentley.xnb'
+   at Interop.ThrowExceptionForIoErrno(ErrorInfo errorInfo, String path, Boolean isDirError)
+   at Interop.CheckIo(Error error, String path, Boolean isDirError)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String path, OpenFlags flags, Int32 mode, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, UnixFileMode openPermissions, Int64& fileLength, UnixFileMode& filePermissions, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode, Func`4 createOpenException)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.UnixFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategy(FileStream fileStream, String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, FileOptions options, Int64 preallocationSize)
+   at System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, FileOptions options)
+   at System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, Boolean useAsync)
+   at System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share)
+   at System.IO.File.OpenRead(String path)
+   at SMAPIGameLoader.GameAssetManager.FixOpenStream(String assetName)
+   at SMAPIGameLoader.GameAssetManager.PrefixOpenStream(Stream& __result, String name)
+   at DMD<>?946105506.Microsoft.Xna.Framework.TitleContainer.OpenStream_Patch1(String name)
+   at Microsoft.Xna.Framework.Content.ContentManager.OpenStream(String assetName)
+   --- End of inner exception stack trace ---
+   at Microsoft.Xna.Framework.Content.ContentManager.OpenStream(String assetName)
+   at Microsoft.Xna.Framework.Content.ContentManager.ReadAsset[Texture2D](String assetName, Action`1 recordDisposableObject)
+   at Microsoft.Xna.Framework.Content.ContentManager.Load[Texture2D](String assetName)
+   at StardewModdingAPI.Framework.ContentManagers.BaseContentManager.RawLoad[Texture2D](IAssetName assetName, Boolean useCache)
+   at StardewModdingAPI.Framework.ContentManagers.GameContentManager.<>c__DisplayClass6_0`1[[Microsoft.Xna.Framework.Graphics.Texture2D, MonoGame.Framework, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]].<LoadExact>b__0()
+   at StardewModdingAPI.Framework.Utilities.ContextHash`1[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]].Track[Texture2D](String key, Func`1 action)
+   at StardewModdingAPI.Framework.ContentManagers.GameContentManager.LoadExact[Texture2D](IAssetName assetName, Boolean useCache)
+   at StardewModdingAPI.Framework.ContentManagers.BaseContentManager.LoadLocalized[Texture2D](IAssetName assetName, LanguageCode language, Boolean useCache)
+   at StardewModdingAPI.Framework.ContentManagers.BaseContentManager.Load[Texture2D](String assetName, LanguageCode language)
+   at StardewModdingAPI.Framework.ContentManagers.BaseContentManager.Load[Texture2D](String assetName)
+   at StardewValley.NPC.TryLoadPortraits(String assetName, String& error, LocalizedContentManager content).
+[00:06:05 TRACE SMAPI] Completed Task On Background id: Load_Locations in 4068.0514ms
+[00:06:05 TRACE game] gameMode was 'loadingMode (6)', set to 'playingGameMode (3)'.
+[00:06:06 WARN  game] Removed broken NPC 'BentleyPlayz.FastFoodUsefulStuff_Bentley' in BentleyPlayz.FastFoodUsefulStuff_FastFoodBuildingInteriorc9211045-c4fc-4fc3-9e80-b17e57499054: villager with no data or sprites.
+[00:06:06 ERROR SMAPI] An error occurred in the overridden update loop: NullReferenceException: Object reference not set to an instance of an object
+   at StardewValley.Extensions.FrameworkExtensions.RequireLayer(Map map, String layerId)
+   at StardewValley.GameLocation.updateDoors()
+   at StardewValley.GameLocation.updateLayout()
+   at StardewValley.Locations.DecoratableLocation.updateLayout()
+   at StardewValley.SaveGame.<>c.<getLoadEnumerator>b__123_0(Building building)
+   at StardewValley.Utility.<>c__DisplayClass18_0.<ForEachBuilding>b__0(GameLocation location)
+   at StardewValley.Utility.ForEachLocation(Func`2 action, Boolean includeInteriors, Boolean includeGenerated)
+   at StardewValley.Utility.ForEachBuilding(Func`2 action, Boolean ignoreUnderConstruction)
+   at StardewValley.SaveGame.getLoadEnumerator(String file, Boolean loadEmergencySave, Boolean loadBackupSave)+MoveNext()
+   at StardewValley.Game1.UpdateTitleScreenDuringLoadingMode()
+   at StardewModdingAPI.Mobile.AndroidSaveLoaderManager.OnGameUpdating_AndroidSaveLoader(GameTime gameTime)
+   at StardewModdingAPI.Mobile.AndroidGameLoopManager.UpdateFrame_OnGameUpdating(GameTime gameTime)
+   at StardewModdingAPI.Framework.SCore.OnGameUpdating(GameTime gameTime, Action runGameUpdate)
+[00:06:06 TRACE game] setGameMode( 'playingGameMode (3)' )
+[00:06:06 TRACE SMAPI] Game loader done.
+[00:06:07 TRACE SMAPI] Context: loaded save '_456256603', starting summer 2 Y1, locale set to . Single-player.
+[00:06:07 TRACE SMAPI] Try OnLoadStageChanged to Ready
+[00:06:07 TRACE SMAPI] Try raise SaveLoaded
+[00:06:07 TRACE CJB Cheats Menu] Requested cache invalidation for 'Data/Crops'.
+[00:06:07 TRACE SMAPI] CJB Cheats Menu edited Data/Crops.
+[00:06:07 TRACE SMAPI] Invalidated 1 asset names (Data/Crops).
+Propagated 1 core assets (Data/Crops).
+[00:06:07 TRACE SMAPI] Try raise DayStarted
+[00:06:07 INFO  TwitchChatMod] Connecting to Twitch IRC (TLS) on port 6697...
+[00:06:07 TRACE SMAPI] Tractor Mod loaded asset 'Mods/Pathoschild.TractorMod/Garage'.
+[00:06:07 TRACE SMAPI] Tractor Mod loaded asset 'Mods/Pathoschild.TractorMod/BuffIcon'.
+[00:06:07 TRACE Tractor Mod] Requested cache invalidation for 'Mods/Pathoschild.TractorMod/Garage'.
+[00:06:07 TRACE SMAPI] Tractor Mod loaded asset 'Mods/Pathoschild.TractorMod/Garage'.
+[00:06:07 TRACE SMAPI] Invalidated 1 asset names (Mods/Pathoschild.TractorMod/Garage).
+Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
+[00:06:07 TRACE Tractor Mod] Requested cache invalidation for 'Mods/Pathoschild.TractorMod/Tractor'.
+[00:06:07 TRACE SMAPI] Invalidated 0 cache entries.
+[00:06:07 TRACE SMAPI] Tractor Mod loaded asset 'Mods/Pathoschild.TractorMod/Tractor'.
+[00:06:09 INFO  TwitchChatMod] Joined channel: #bentleyforgothispassword
+[00:06:17 INFO  Arcade Anywhere] Launching vanilla Journey of the Prairie King.
+[00:06:42 WARN  TwitchChatMod] Disconnected from Twitch IRC: Unable to read data from the transport connection: Software caused connection abort.. Reconnecting in 10s...
+[00:06:52 INFO  TwitchChatMod] Connecting to Twitch IRC (TLS) on port 6697...
+[00:06:53 WARN  TwitchChatMod] Disconnected from Twitch IRC: hostname nor servname provided, or not known. Reconnecting in 10s...
+[00:07:03 INFO  TwitchChatMod] Connecting to Twitch IRC (TLS) on port 6697...
+[00:07:04 INFO  TwitchChatMod] Joined channel: #bentleyforgothispassword
+[00:07:07 WARN  TwitchChatMod] Disconnected from Twitch IRC: Unable to read data from the transport connection: Software caused connection abort.. Reconnecting in 10s...
+[00:07:17 INFO  TwitchChatMod] Connecting to Twitch IRC (TLS) on port 6697...
+[00:07:18 INFO  TwitchChatMod] Joined channel: #bentleyforgothispassword
