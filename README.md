@@ -1,4 +1,19 @@
-# Bentley's Fast Food & Useful Stuff — One Mod, One DLL
+# Bentley's Fast Food & Useful Stuff
+
+<p align="center">
+  <img src="https://img.shields.io/badge/BentleyPlayz-Creator-8B5CF6?style=for-the-badge" alt="BentleyPlayz Creator" />
+  <img src="https://img.shields.io/badge/Stardew%20Valley-1.6-2EA44F?style=for-the-badge" alt="Stardew Valley 1.6" />
+  <img src="https://img.shields.io/badge/SMAPI-4.x-2563EB?style=for-the-badge" alt="SMAPI 4.x" />
+  <img src="https://img.shields.io/github/actions/workflow/status/bentleyplayz59-creator/BentleysFastFood-OneMod-OneDLL/build.yml?branch=main&style=for-the-badge&label=build" alt="Build status" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/bentleyplayz59-creator/BentleysFastFood-OneMod-OneDLL/releases"><img src="https://img.shields.io/badge/DOWNLOAD-GitHub%20Releases-7C3AED?style=for-the-badge&logo=github" alt="Download releases" /></a>
+  &nbsp; <a href="https://discord.gg/g88sJZpdq9">Discord Support</a>
+</p>
+
+**Current source manifest version: 3.18.0.** The installable build combines the SMAPI code mod and Content Patcher pack in one mod folder, using one compiled DLL.
+
 
 A Stardew Valley 1.6 mod (SMAPI 4.x + Content Patcher) that adds **Bentley's Fast Food** restaurant to the Bus Stop, its food, Bentley the restaurant owner, a Restaurant Robot, a dessert corner and an arcade.
 
@@ -71,9 +86,11 @@ The build needs the game's reference DLLs. The workflow tries `Pathoschild/SMAPI
 
 ## Download the compiled ZIP
 
-1. Open the repository on GitHub → **Actions** tab.
-2. Click the latest successful **Build Bentley's Fast Food** run.
-3. Under **Artifacts**, download **BentleysFastFood** (a ZIP that contains `BentleysFastFood.zip`).
+1. Open the [GitHub Releases page](https://github.com/${owner}/BentleysFastFood-OneMod-OneDLL/releases).
+2. Select the latest version and download the installable ZIP asset.
+3. Extract it and place the complete `BentleysFastFood` folder directly inside `Mods/`.
+
+If no release is listed yet, use the latest successful [Actions build](https://github.com/${owner}/BentleysFastFood-OneMod-OneDLL/actions) as a temporary preview.
 
 ## Install
 
@@ -90,4 +107,9 @@ Mods/BentleysFastFood/
 
 Copy your old `config.json` into the new `Code` folder if you changed any setting.
 
-See `Content/CHANGELOG.md` for the version history. **Version 3.16.2 has not been built or tested in game yet.**
+See `Content/CHANGELOG.md` for the version history. The current manifest reports version **3.18.0**. A successful CI build confirms compilation and packaging; it does not by itself confirm in-game behavior on every platform.
+
+
+## Support
+
+Join the [BentleyPlayz Discord Support Server](https://discord.gg/g88sJZpdq9) for installation help and bug reports.
