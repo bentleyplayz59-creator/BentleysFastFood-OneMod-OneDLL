@@ -3,6 +3,7 @@ name: Build Bentley's Fast Food
 on:
   push:
     branches: [main]
+    tags: ["v*"]
 
   pull_request:
     branches: [main]
@@ -10,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   PROJECT: src/BentleyFastFood.csproj
@@ -167,6 +168,26 @@ jobs:
           echo "Staged root:"
           find _artifact -mindepth 1 -maxdepth 1 -printf '%f\\n'
 
+      - name: Create directly installable release ZIP
+        shell: bash
+        run: |
+          VERSION=$(jq -r '.Version' Code/manifest.json)
+          (cd release && zip -r "../BentleysFastFood-${VERSION}.zip" BentleysFastFood)
+          ZIP="BentleysFastFood-${VERSION}.zip"
+          python - "$ZIP" <<'PY'
+          import sys
+          from zipfile import ZipFile
+          from pathlib import PurePosixPath
+          with ZipFile(sys.argv[1]) as z:
+              names = [n for n in z.namelist() if n.strip("/")]
+              roots = {PurePosixPath(n).parts[0] for n in names}
+              assert roots == {"BentleysFastFood"}, roots
+              assert "BentleysFastFood/Code/manifest.json" in names
+              assert "BentleysFastFood/Content/manifest.json" in names
+              assert sum(n.endswith(".dll") for n in names) == 1
+          print("Verified one-root installable ZIP:", sys.argv[1])
+          PY
+
       # 12. Upload the wrapper folder, not a ZIP file or the bare mod folder.
       - name: Upload build artifact
         uses: actions/upload-artifact@v6
@@ -174,3 +195,16 @@ jobs:
           name: BentleysFastFood
           path: _artifact/
           if-no-files-found: error
+
+      - name: Publish versioned GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Bentley's Fast Food ${{ github.ref_name }}
+          body: |
+            Installable combined Fast Food and Useful Stuff mod.
+
+            Extract the ZIP and place the complete `BentleysFastFood/` folder directly inside your SMAPI Mods directory.
+          files: BentleysFastFood-*.zip
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          fail_on_unmatched_files: true
