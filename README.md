@@ -86,11 +86,11 @@ The build needs the game's reference DLLs. The workflow tries `Pathoschild/SMAPI
 
 ## Download the compiled ZIP
 
-1. Open the [GitHub Releases page](https://github.com/${owner}/BentleysFastFood-OneMod-OneDLL/releases).
+1. Open the [GitHub Releases page](https://github.com/bentleyplayz59-creator/BentleysFastFood-OneMod-OneDLL/releases).
 2. Select the latest version and download the installable ZIP asset.
 3. Extract it and place the complete `BentleysFastFood` folder directly inside `Mods/`.
 
-If no release is listed yet, use the latest successful [Actions build](https://github.com/${owner}/BentleysFastFood-OneMod-OneDLL/actions) as a temporary preview.
+If no release is listed yet, use the latest successful [Actions build](https://github.com/bentleyplayz59-creator/BentleysFastFood-OneMod-OneDLL/actions) as a temporary preview.
 
 ## Install
 
